@@ -926,6 +926,13 @@
       white-space: nowrap;
     }
 
+    .order-shipping-note {
+      margin: -8px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
     .form-group {
       margin-bottom: 13px;
     }
@@ -1247,6 +1254,8 @@
         </div>
         <div class="order-summary-total" id="orderTotalPrice">0 ج.م</div>
       </div>
+
+      <div class="order-shipping-note" id="orderShippingNote">الشحن بيتحدد على واتساب حسب المحافظة.</div>
 
       <form id="quickOrderForm" onsubmit="submitQuickOrder(event)">
         <div class="form-group">
