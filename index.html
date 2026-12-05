@@ -1018,7 +1018,7 @@
       margin-bottom: 6px;
     }
 
-    .form-control {{
+    .form-control {
       width: 100%;
       min-height: 46px;
       padding: 10px 14px;
@@ -1027,11 +1027,44 @@
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       font-size: 16px;
-    }}
+      line-height: 1.5;
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    body[data-theme="light"] .form-control {
+      color-scheme: light;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.9;
+    }
+
+    .form-control:hover {
+      border-color: var(--border-accent);
+    }
 
     .form-control:focus {
       outline: none;
       border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      background: var(--bg-card);
+    }
+
+    .form-control option,
+    .form-control optgroup {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    .form-control:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     textarea.form-control {
