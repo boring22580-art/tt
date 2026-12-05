@@ -850,12 +850,18 @@
       font-weight: 800;
       font-size: 15px;
       box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.18s ease;
     }
 
     .floating-wa:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
+    }
+
+    .floating-wa.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
     }
 
     .floating-wa svg {
@@ -1586,7 +1592,7 @@
 
     // 3. Order Modal & Automatic WhatsApp Redirect
     const PAYMENT_CONFIG = {
-      vodafoneCash: "01093221836",
+      vodafoneCash: "01019665650",
       instapayHandle: "solisandluna@instapay"
     };
 
@@ -1617,10 +1623,12 @@
       togglePaymentDetails();
       updateOrderTotal();
       document.getElementById('orderModal').classList.add('open');
+      updateFloatingWa();
     }
 
     function closeOrderModal() {
       document.getElementById('orderModal').classList.remove('open');
+      updateFloatingWa();
     }
 
     function updateOrderTotal() {
@@ -1711,10 +1719,33 @@
       document.getElementById('mobileDrawer').classList.remove('open');
     }
 
+    // Keep the floating WhatsApp button clear of any "اطلب الآن" button
+    function updateFloatingWa() {
+      const fab = document.querySelector('.floating-wa');
+      if (!fab) return;
+      const modal = document.getElementById('orderModal');
+      if (modal && modal.classList.contains('open')) {
+        fab.classList.add('is-hidden');
+        return;
+      }
+      const f = fab.getBoundingClientRect();
+      const pad = 12;
+      let hit = false;
+      document.querySelectorAll('.btn-order, .btn-submit-wa').forEach(btn => {
+        const r = btn.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight || r.width === 0) return;
+        if (r.left < f.right + pad && r.right > f.left - pad && r.top < f.bottom + pad && r.bottom > f.top - pad) hit = true;
+      });
+      fab.classList.toggle('is-hidden', hit);
+    }
+
     // Initialize Page
     const savedTheme = localStorage.getItem('solis_luna_theme') || 'dark';
     setTheme(savedTheme);
     renderProducts();
+    window.addEventListener('scroll', updateFloatingWa, { passive: true });
+    window.addEventListener('resize', updateFloatingWa);
+    updateFloatingWa();
   </script>
 </body>
 </html>
