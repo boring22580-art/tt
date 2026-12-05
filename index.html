@@ -676,12 +676,15 @@
     }
 
     .product-price .price-old {
-      font-size: 15px;
+      font-family: inherit;
+      font-size: 16px;
       font-weight: 600;
       color: var(--text-secondary);
       text-decoration: line-through;
       text-decoration-thickness: 1.5px;
       margin-inline-start: 6px;
+      unicode-bidi: isolate;
+      white-space: nowrap;
     }
 
     .product-badge.offer {
@@ -1594,7 +1597,7 @@
               <span>متاح التوصيل لجميع المحافظات</span>
             </div>
             <div class="product-footer">
-              <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice ? ` <s class="price-old">${p.oldPrice}</s>` : ''}</div>
+              <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
               <button type="button" class="btn-order" onclick="openOrderModal(${p.id})">اطلب الآن</button>
             </div>
           </div>
