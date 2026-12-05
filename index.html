@@ -736,83 +736,6 @@
       }
     }
 
-    /* Star Rating Box */
-    .stars-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 10px 0 18px;
-    }
-
-    .star-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-secondary);
-      color: var(--text-secondary);
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .star-btn.active {
-      background: var(--accent-gold);
-      color: #111318;
-      border-color: var(--accent-gold);
-      transform: translateY(-2px);
-    }
-
-    .user-rating-saved-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-accent);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .user-rating-stars-display {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
-    }
-
-    .user-rating-note-display {
-      color: var(--text-primary);
-      font-size: 15px;
-      margin-bottom: 12px;
-    }
-
-    .rating-status-pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--border-accent);
-      color: var(--accent-gold);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .rating-summary-bar {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
     /* Social Contact Section */
     .social-grid {
       display: grid;
@@ -1159,7 +1082,6 @@
 
       <nav class="nav-links">
         <a href="#products">المنتجات</a>
-        <a href="#rating">تقييم الموقع</a>
         <a href="#suggestions">اقتراح لخدمة العملاء</a>
         <a href="#contact">حساباتنا</a>
       </nav>
@@ -1174,7 +1096,6 @@
     <!-- Mobile Menu Drawer (Clean customer-only navigation) -->
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="#products" class="nav-item" onclick="closeMobileMenu()">المنتجات</a>
-      <a href="#rating" class="nav-item" onclick="closeMobileMenu()">تقييم الموقع</a>
       <a href="#suggestions" class="nav-item" onclick="closeMobileMenu()">اقتراح لخدمة العملاء</a>
       <a href="#contact" class="nav-item" onclick="closeMobileMenu()">تواصل معنا</a>
     </div>
@@ -1202,7 +1123,6 @@
 
     <div class="hero-btns">
       <a href="#products" class="btn-primary">تصفح المنتجات</a>
-      <a href="#rating" class="btn-outline">قيّم تجربتك في الموقع</a>
     </div>
 
     <div class="delivery-strip">
@@ -1225,45 +1145,6 @@
     </div>
 
     <div class="products-grid" id="productsGrid"></div>
-  </section>
-
-  <!-- Website Rating Section (Once per visitor + 1-time edit + optional note) -->
-  <section id="rating" class="section" style="border-top: 1px solid var(--border-color);">
-    <div class="section-header">
-      <h2>تقييم <span class="brand-en" style="color: var(--accent-gold);">SOLIS &amp; LUNA</span></h2>
-      <p>شاركنا تقييمك للموقع في أي وقت (متاح التقييم مرة واحدة مع إمكانية تعديله مرة واحدة فقط)</p>
-    </div>
-
-    <div class="suggestion-card">
-      <form id="siteRatingForm" onsubmit="submitSiteRating(event)">
-        <div class="stars-row" role="radiogroup" aria-label="التقييم من 1 إلى 5 نجوم">
-          <button type="button" class="star-btn" data-star="1" onclick="selectStar(1)">1★</button>
-          <button type="button" class="star-btn" data-star="2" onclick="selectStar(2)">2★</button>
-          <button type="button" class="star-btn" data-star="3" onclick="selectStar(3)">3★</button>
-          <button type="button" class="star-btn" data-star="4" onclick="selectStar(4)">4★</button>
-          <button type="button" class="star-btn active" data-star="5" onclick="selectStar(5)">5★</button>
-        </div>
-        <div class="form-group">
-          <label for="rateNote">ملاحظة (اختياري)</label>
-          <textarea id="rateNote" class="form-control" placeholder="اكتب ملاحظتك أو رأيك في الموقع والمنتجات إذا حابب..."></textarea>
-        </div>
-        <button type="submit" id="ratingSubmitBtn" class="btn-primary" style="width: 100%;">إرسال التقييم</button>
-      </form>
-
-      <div id="userSavedRatingBox" class="user-rating-saved-box" style="display: none;">
-        <div class="user-rating-stars-display" id="savedStarsText">5 ★ من 5</div>
-        <div class="user-rating-note-display" id="savedNoteText"></div>
-        <div style="margin-bottom: 12px;">
-          <span class="rating-status-pill" id="ratingEditStatusText">متاح لك تعديل تقييمك مرة واحدة فقط</span>
-        </div>
-        <button type="button" id="editRatingBtn" class="btn-outline" onclick="startEditRating()">تعديل التقييم</button>
-      </div>
-
-      <div class="rating-summary-bar">
-        <span id="ratingAverageText">متوسط تقييم الزوار: 5.0 من 5</span>
-        <span id="ratingCountText">إجمالي التقييمات: 1</span>
-      </div>
-    </div>
   </section>
 
   <!-- Customer Care Suggestion Section -->
@@ -1666,126 +1547,6 @@
       }, 10200);
     })();
 
-    // 2. Website Rating System:
-    // - Customer can rate anytime (1 to 5 stars + optional note)
-    // - Allowed ONCE, and can edit their rating ONCE only
-    const USER_RATING_KEY = 'solis_luna_user_rating_v1';
-    const ALL_RATINGS_KEY = 'solis_luna_all_ratings_v1';
-
-    let chosenStars = 5;
-    let isEditingRating = false;
-    let userRatingData = JSON.parse(localStorage.getItem(USER_RATING_KEY) || 'null');
-    let allRatings = JSON.parse(localStorage.getItem(ALL_RATINGS_KEY) || 'null') || [
-      { id: 'default_1', stars: 5, note: 'تجربة ممتازة' }
-    ];
-
-    function selectStar(val) {
-      chosenStars = val;
-      document.querySelectorAll('.star-btn').forEach(btn => {
-        const s = parseInt(btn.getAttribute('data-star'), 10);
-        btn.classList.toggle('active', s <= val);
-      });
-    }
-
-    function renderRatingsUI() {
-      const formEl = document.getElementById('siteRatingForm');
-      const savedBox = document.getElementById('userSavedRatingBox');
-      const savedStarsText = document.getElementById('savedStarsText');
-      const savedNoteText = document.getElementById('savedNoteText');
-      const statusText = document.getElementById('ratingEditStatusText');
-      const editBtn = document.getElementById('editRatingBtn');
-      const submitBtn = document.getElementById('ratingSubmitBtn');
-      const avgEl = document.getElementById('ratingAverageText');
-      const cntEl = document.getElementById('ratingCountText');
-
-      if (allRatings.length > 0 && avgEl && cntEl) {
-        const sum = allRatings.reduce((acc, r) => acc + (Number(r.stars) || 5), 0);
-        const avg = (sum / allRatings.length).toFixed(1);
-        avgEl.textContent = `متوسط تقييم الزوار: ${avg} من 5`;
-        cntEl.textContent = `إجمالي التقييمات: ${allRatings.length}`;
-      }
-
-      if (!userRatingData) {
-        formEl.style.display = 'block';
-        savedBox.style.display = 'none';
-        submitBtn.textContent = 'إرسال التقييم';
-        return;
-      }
-
-      if (isEditingRating) {
-        formEl.style.display = 'block';
-        savedBox.style.display = 'none';
-        selectStar(userRatingData.stars || 5);
-        document.getElementById('rateNote').value = userRatingData.note || '';
-        submitBtn.textContent = 'حفظ تعديل التقييم (نهائي)';
-      } else {
-        formEl.style.display = 'none';
-        savedBox.style.display = 'block';
-        savedStarsText.textContent = `تقييمك: ${userRatingData.stars} ★ من 5`;
-        savedNoteText.textContent = userRatingData.note ? `ملاحظتك: "${userRatingData.note}"` : 'بدون ملاحظة إضافية';
-
-        if (userRatingData.edited) {
-          statusText.textContent = 'تم استهلاك فرصة التعديل — تقييمك مسجل ونهائي';
-          editBtn.style.display = 'none';
-        } else {
-          statusText.textContent = 'يمكنك تعديل تقييمك مرة واحدة فقط';
-          editBtn.style.display = 'inline-flex';
-        }
-      }
-    }
-
-    function startEditRating() {
-      if (!userRatingData || userRatingData.edited) {
-        showToast('لقد قمت بتعديل تقييمك بالفعل');
-        return;
-      }
-      isEditingRating = true;
-      renderRatingsUI();
-    }
-
-    function submitSiteRating(e) {
-      e.preventDefault();
-      const note = document.getElementById('rateNote').value.trim();
-
-      if (!userRatingData) {
-        userRatingData = {
-          id: 'user_' + Date.now(),
-          stars: chosenStars,
-          note: note,
-          edited: false
-        };
-        allRatings.unshift({
-          id: userRatingData.id,
-          stars: userRatingData.stars,
-          note: userRatingData.note
-        });
-        localStorage.setItem(USER_RATING_KEY, JSON.stringify(userRatingData));
-        localStorage.setItem(ALL_RATINGS_KEY, JSON.stringify(allRatings));
-        renderRatingsUI();
-        showToast(`شكراً لتقييمك (${chosenStars} نجوم)`);
-      } else if (isEditingRating && !userRatingData.edited) {
-        userRatingData.stars = chosenStars;
-        userRatingData.note = note;
-        userRatingData.edited = true;
-        isEditingRating = false;
-
-        const idx = allRatings.findIndex(r => r.id === userRatingData.id);
-        if (idx !== -1) {
-          allRatings[idx].stars = chosenStars;
-          allRatings[idx].note = note;
-        } else {
-          allRatings.unshift({ id: userRatingData.id, stars: chosenStars, note });
-        }
-
-        localStorage.setItem(USER_RATING_KEY, JSON.stringify(userRatingData));
-        localStorage.setItem(ALL_RATINGS_KEY, JSON.stringify(allRatings));
-        renderRatingsUI();
-        showToast('تم حفظ تعديل تقييمك بنجاح');
-      } else {
-        showToast('تم تسجيل تقييمك مسبقاً');
-      }
-    }
-
     // 3. Order Modal & Automatic WhatsApp Redirect
     const PAYMENT_CONFIG = {
       vodafoneCash: "01093221836",
@@ -1917,7 +1678,6 @@
     const savedTheme = localStorage.getItem('solis_luna_theme') || 'dark';
     setTheme(savedTheme);
     renderProducts();
-    renderRatingsUI();
   </script>
 </body>
 </html>
