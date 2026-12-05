@@ -1429,7 +1429,6 @@
         price: 499,
         category: "أطقم",
         shot: "اللي في الباندل: سلسلة، انسيال، خاتم لازوردي، خاتم ٤ قطع بالفص الكبير (أعلى خامة)، أسورة آية الكرسي.",
-        desc: "عرض كامل بيجمع كل التريندات في مكان واحد: سلسلة، انسيال، خاتم لازوردي، خاتم 4 قطع بالفص الكبير (أعلى خامة) وأسورة آية الكرسي، العرض كله بسعر 499 ج.م.",
         images: [
           "images/5-1.webp",
           "images/5-2.webp",
@@ -1514,7 +1513,7 @@
           </div>
           <div class="product-body">
             <h3 class="product-title">${p.title}</h3>
-            <p class="product-desc">${p.desc}</p>
+            ${p.desc ? '<p class="product-desc">' + p.desc + '</p>' : ''}
             ${p.shot ? `<p class="product-shot-note">${p.shot}</p>` : ''}
             <div class="product-delivery-note">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
