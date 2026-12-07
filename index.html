@@ -1363,7 +1363,7 @@
             <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
             <option value="فودافون كاش">فودافون كاش</option>
             <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
-            <option value="أوبر طرد" id="payUberOption" hidden disabled>أوبر طرد (القاهرة والجيزة)</option>
+            <option value="أوبر طرد" id="payUberOption">أوبر طرد (القاهرة والجيزة)</option>
             <option value="استلام من المقر" id="payPickupOption">استلام من المقر (الجمالية)</option>
           </select>
         </div>
@@ -1620,20 +1620,15 @@
       instapayHandle: "solisandluna@instapay"
     };
 
-    function uberAllowedForGov() {
+    function isOtherGovSelected() {
       const active = document.querySelector('#govQuick .gov-chip.is-active');
-      return !!active && (active.dataset.gov === 'القاهرة' || active.dataset.gov === 'الجيزة');
+      return !!active && active.dataset.gov === '__other';
     }
 
     function syncUberPayment() {
       const sel = document.getElementById('custPayment');
-      const opt = document.getElementById('payUberOption');
-      if (!sel || !opt) return;
-      const allowed = uberAllowedForGov();
-      opt.hidden = !allowed;
-      opt.disabled = !allowed;
-      opt.style.display = allowed ? '' : 'none';
-      if (!allowed && sel.value === 'أوبر طرد') {
+      if (!sel) return;
+      if (isOtherGovSelected() && sel.value === 'أوبر طرد') {
         sel.value = 'الدفع عند الاستلام';
       }
       togglePaymentDetails();
@@ -1741,10 +1736,25 @@
       if (!selectedProduct) return;
 
       const pickup = isPickupSelected();
+      const isUber = document.getElementById('custPayment').value === 'أوبر طرد';
       const gov = getSelectedGov();
       const govErr = document.getElementById('custGovError');
+      const govDefaultMsg = 'اختار المحافظة الأول.';
+      const uberGovOk = (gov === 'القاهرة' || gov === 'الجيزة');
+
+      if (!pickup && isUber && !uberGovOk) {
+        if (govErr) {
+          govErr.textContent = 'أوبر طرد للقاهرة والجيزة بس. اختار القاهرة أو الجيزة الأول.';
+          govErr.classList.add('is-visible');
+        }
+        document.getElementById('govQuick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
       if (!pickup && !gov) {
-        if (govErr) govErr.classList.add('is-visible');
+        if (govErr) {
+          govErr.textContent = govDefaultMsg;
+          govErr.classList.add('is-visible');
+        }
         const activeGov = document.querySelector('#govQuick .gov-chip.is-active');
         if (activeGov && activeGov.dataset.gov === '__other') {
           document.getElementById('custGovOther').focus();
@@ -1753,7 +1763,10 @@
         }
         return;
       }
-      if (govErr) govErr.classList.remove('is-visible');
+      if (govErr) {
+        govErr.classList.remove('is-visible');
+        govErr.textContent = govDefaultMsg;
+      }
 
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
