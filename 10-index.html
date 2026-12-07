@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SOLIS &amp; LUNA | متجر هدايا وإكسسوارات الكابلز</title>
+  <meta name="description" content="أساور وسلاسل وأطقم كابلز بتصميمات مميزة وتغليف أنيق من SOLIS &amp; LUNA، توصيل لجميع المحافظات والدفع عند الاستلام أو فودافون كاش وإنستا باي." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SOLIS &amp; LUNA" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:url" content="https://tt-peach-zeta.vercel.app/" />
+  <meta property="og:title" content="SOLIS &amp; LUNA | هدايا وإكسسوارات الكابلز" />
+  <meta property="og:description" content="أساور وسلاسل وأطقم كابلز بتصميمات مميزة وتغليف أنيق من SOLIS &amp; LUNA، توصيل لجميع المحافظات والدفع عند الاستلام أو فودافون كاش وإنستا باي." />
+  <meta property="og:image" content="https://tt-peach-zeta.vercel.app/og.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SOLIS &amp; LUNA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SOLIS &amp; LUNA | هدايا وإكسسوارات الكابلز" />
+  <meta name="twitter:description" content="أساور وسلاسل وأطقم كابلز بتصميمات مميزة وتغليف أنيق من SOLIS &amp; LUNA، توصيل لجميع المحافظات والدفع عند الاستلام أو فودافون كاش وإنستا باي." />
+  <meta name="twitter:image" content="https://tt-peach-zeta.vercel.app/og.jpg?v=2" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0b0e;
+      --bg-secondary: #131318;
+      --bg-card: #191920;
+      --text-primary: #f6f6f8;
+      --text-secondary: #a8a8b5;
+      --accent-primary: #e11d48;
+      --accent-hover: #be123c;
+      --accent-gold: #d4af37;
+      --accent-whatsapp: #25d366;
+      --accent-instagram: #e1306c;
+      --accent-facebook: #1877f2;
+      --accent-tiktok: #f43f5e;
+      --border-color: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(212, 175, 55, 0.35);
+      --header-bg: rgba(11, 11, 14, 0.92);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    body[data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #111318;
+      --text-secondary: #4b5563;
+      --accent-primary: #111827;
+      --accent-hover: #1f2937;
+      --accent-gold: #b45309;
+      --border-color: rgba(17, 24, 39, 0.12);
+      --border-accent: rgba(180, 83, 9, 0.35);
+      --header-bg: rgba(255, 255, 255, 0.94);
+      --shadow-card: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="calm"] {
+      --bg-primary: #14191c;
+      --bg-secondary: #1c2327;
+      --bg-card: #222b30;
+      --text-primary: #eef3f2;
+      --text-secondary: #b4c2c0;
+      --accent-primary: #5b8c85;
+      --accent-hover: #49746e;
+      --accent-gold: #d9b382;
+      --border-color: rgba(238, 243, 242, 0.1);
+      --border-accent: rgba(217, 179, 130, 0.35);
+      --header-bg: rgba(20, 25, 28, 0.93);
+      --shadow-card: 0 12px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .brand-en {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, textarea, select {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-primary);
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #0f1319;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 4px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a.nav-item {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Dhikr Toast Banner (10s auto-dismiss once per visit, theme-matched) */
+    .dhikr-banner {
+      position: fixed;
+      top: 76px;
+      left: 16px;
+      right: 16px;
+      max-width: 540px;
+      margin: 0 auto;
+      z-index: 250;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-right: 5px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .dhikr-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .dhikr-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dhikr-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dhikr-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 2px;
+    }
+
+    .dhikr-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .dhikr-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .dhikr-close:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 46px 16px 46px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 62%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Quick Theme Bar right at the top of Hero for instant access */
+    .quick-theme-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-bottom: 18px;
+    }
+
+    .quick-theme-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 4px;
+    }
+
+    .quick-theme-pill {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-theme-pill.active {
+      background: var(--accent-primary);
+      color: #fff;
+    }
+
+    .hero-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-delivery-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      color: var(--accent-whatsapp);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    body[data-theme="light"] .hero-delivery-badge {
+      color: #15803d;
+      background: rgba(21, 128, 61, 0.1);
+      border-color: rgba(21, 128, 61, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.3;
+      max-width: 780px;
+      margin: 0 auto 14px;
+    }
+
+    .hero h1 .brand-en {
+      color: var(--accent-gold);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 17px;
+      max-width: 620px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-accent);
+      padding: 12px 22px;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Delivery Strip */
+    .delivery-strip {
+      max-width: 960px;
+      margin: 26px auto 0;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .delivery-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delivery-item svg {
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    /* Section Container */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 16px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 440px));
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .product-img-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: rgba(11, 11, 14, 0.85);
+      border: 1px solid var(--border-accent);
+      color: #f8fafc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Media Switch Tabs (Image / Video) */
+    .media-switch-group {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(11, 11, 14, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-accent);
+      padding: 4px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .media-tab-btn {
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .media-tab-btn.active {
+      background: var(--accent-gold);
+      color: #0b0b0e;
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .product-shot-note {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+      padding-inline-start: 10px;
+      border-inline-start: 2px solid var(--border-accent);
+    }
+
+    .product-delivery-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .product-price small {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .product-price .price-old {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      margin-inline-start: 6px;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+    }
+
+    .product-badge.offer {
+      left: 12px;
+      right: auto;
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #141018;
+      font-weight: 800;
+    }
+
+    .btn-order {
+      background: var(--accent-primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-order:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Suggestion & Rating Box */
+    .suggestion-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    .suggestion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .suggestion-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Social Contact Section */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .social-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+      min-height: 82px;
+    }
+
+    .social-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+    }
+
+    .social-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .social-card.wa .social-card-icon { background: rgba(37, 211, 102, 0.15); color: var(--accent-whatsapp); }
+    .social-card.fb .social-card-icon { background: rgba(24, 119, 242, 0.15); color: var(--accent-facebook); }
+    .social-card.ig .social-card-icon { background: rgba(225, 48, 108, 0.15); color: var(--accent-instagram); }
+    .social-card.tt .social-card-icon { background: rgba(244, 63, 94, 0.15); color: var(--accent-tiktok); }
+
+    .social-card-info h4 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .social-card-info span {
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 16px 96px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    /* Floating WhatsApp Button (Left Bottom with crisp WhatsApp SVG icon) */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 95;
+      background: var(--accent-whatsapp);
+      color: #ffffff;
+      height: 54px;
+      padding: 0 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
+    }
+
+    .floating-wa.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+
+    .floating-wa svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .btn-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .order-summary-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-summary-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .order-summary-total {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .order-shipping-note {
+      margin: -8px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.5;
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    body[data-theme="light"] .form-control {
+      color-scheme: light;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.9;
+    }
+
+    .form-control:hover {
+      border-color: var(--border-accent);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      background: var(--bg-card);
+    }
+
+    .form-control option,
+    .form-control optgroup {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .gov-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gov-chip {
+      flex: 1 1 auto;
+      min-width: 92px;
+      padding: 11px 14px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .gov-chip:hover {
+      border-color: var(--border-accent);
+    }
+
+    .gov-chip.is-active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .gov-error {
+      display: none;
+      margin-top: 8px;
+      color: #f87171;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .gov-error.is-visible {
+      display: block;
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    .form-control:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    textarea.form-control {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .btn-submit-wa {
+      width: 100%;
+      min-height: 50px;
+      background: var(--accent-whatsapp);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 16px;
+      right: 16px;
+      max-width: 400px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-gold);
+      color: var(--text-primary);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      z-index: 300;
+      display: none;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .floating-wa span {
+        display: none;
+      }
+
+      .floating-wa {
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Dhikr Banner on Entry (10s auto-hide, once per visit, matched to site colors) -->
+  <div id="dhikrBanner" class="dhikr-banner" role="status" aria-live="polite">
+    <div class="dhikr-main">
+      <div class="dhikr-check" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <div class="dhikr-title">اذكر الله</div>
+        <div class="dhikr-text">أستغفر الله العظيم وأتوب إليه</div>
+      </div>
+    </div>
+    <button type="button" class="dhikr-close" onclick="hideDhikrBanner()" aria-label="إغلاق">×</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">
+          <img src="logo.png" alt="شعار SOLIS &amp; LUNA" />
+        </span>
+        <span class="brand-en">SOLIS &amp; LUNA</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#products">المنتجات</a>
+        <a href="#suggestions">اقتراح لخدمة العملاء</a>
+        <a href="#contact">حساباتنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="القائمة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer (Clean customer-only navigation) -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#products" class="nav-item" onclick="closeMobileMenu()">المنتجات</a>
+      <a href="#suggestions" class="nav-item" onclick="closeMobileMenu()">اقتراح لخدمة العملاء</a>
+      <a href="#contact" class="nav-item" onclick="closeMobileMenu()">تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="quick-theme-bar" role="group" aria-label="تغيير لون الصفحة">
+      <span class="quick-theme-label">لون الصفحة:</span>
+      <button type="button" class="quick-theme-pill active" data-theme-choice="dark" onclick="setTheme('dark')">أسود</button>
+      <button type="button" class="quick-theme-pill" data-theme-choice="light" onclick="setTheme('light')">أبيض</button>
+      <button type="button" class="quick-theme-pill" data-theme-choice="calm" onclick="setTheme('calm')">هادئ</button>
+    </div>
+
+    <div class="hero-badges-row">
+      <div class="hero-badge">تشكيلة كابلز مختارة بعناية</div>
+      <div class="hero-delivery-badge">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span>يوجد توصيل لجميع المحافظات</span>
+      </div>
+    </div>
+
+    <h1>كل تفصيلة تجمعكم في <span class="brand-en">SOLIS &amp; LUNA</span></h1>
+    <p>أساور للكابلز بتصميمات مميزة وتغليف أنيق؛ اختاروا مظهر الصفحة اللي يريحكم واطلبوا أوردركم مباشرة مع خدمة التوصيل لباب البيت.</p>
+
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">تصفح المنتجات</a>
+    </div>
+
+    <div class="delivery-strip">
+      <div class="delivery-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span>توصيل سريع لجميع المحافظات</span>
+      </div>
+      <div class="delivery-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>دفع عند الاستلام أو فودافون كاش وإنستا باي</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="section">
+    <div class="section-header">
+      <h2>منتجات <span class="brand-en" style="color: var(--accent-gold);">SOLIS &amp; LUNA</span></h2>
+      <p>يمكنك التبديل بين صور المنتج لمعاينة التفاصيل قبل الطلب</p>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- Customer Care Suggestion Section -->
+  <section id="suggestions" class="section" style="border-top: 1px solid var(--border-color);">
+    <div class="section-header">
+      <h2>اقتراح لخدمة العملاء</h2>
+      <p>عندك فكرة هدية أو ملاحظة أو اقتراح لتحسين الخدمة؟ ابعته لخدمة العملاء مباشرة</p>
+    </div>
+
+    <div class="suggestion-card">
+      <form id="customerSuggestionForm" onsubmit="submitCustomerSuggestion(event)">
+        <div class="suggestion-grid">
+          <div class="form-group">
+            <label for="sugName">الاسم *</label>
+            <input type="text" id="sugName" class="form-control" placeholder="اكتب اسمك" required />
+          </div>
+          <div class="form-group">
+            <label for="sugPhone">رقم الموبايل *</label>
+            <input type="tel" id="sugPhone" class="form-control" placeholder="010xxxxxxxx" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="sugText">الاقتراح أو الرسالة لخدمة العملاء *</label>
+          <textarea id="sugText" class="form-control" placeholder="اكتب اقتراحك أو استفسارك هنا..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">إرسال الاقتراح إلى خدمة العملاء (واتساب)</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Social Contact Section -->
+  <section id="contact" class="section" style="border-top: 1px solid var(--border-color);">
+    <div class="section-header">
+      <h2>حسابات <span class="brand-en" style="color: var(--accent-gold);">SOLIS &amp; LUNA</span></h2>
+      <p>تابعونا وتواصلوا معنا عبر منصاتنا الرسمية</p>
+    </div>
+
+    <div class="social-grid">
+      <a href="https://www.facebook.com/people/solis-luna/61597031309880/" target="_blank" rel="noopener" class="social-card fb">
+        <div class="social-card-icon">f</div>
+        <div class="social-card-info">
+          <h4>فيسبوك</h4>
+          <span>SOLIS &amp; LUNA</span>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/solis_luna0/" target="_blank" rel="noopener" class="social-card ig">
+        <div class="social-card-icon">IG</div>
+        <div class="social-card-info">
+          <h4>إنستجرام</h4>
+          <span>SOLIS &amp; LUNA</span>
+        </div>
+      </a>
+
+      <a href="https://www.tiktok.com/@solis_luna1" target="_blank" rel="noopener" class="social-card tt">
+        <div class="social-card-icon">TT</div>
+        <div class="social-card-info">
+          <h4>تيك توك</h4>
+          <span>SOLIS &amp; LUNA</span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/201019665650" target="_blank" rel="noopener" class="social-card wa" aria-label="واتساب">
+        <div class="social-card-icon">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor"><path d="M16.01 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.74 12.74 0 0 0 6.24 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05A12.71 12.71 0 0 0 16.01 3.2zm0 23.4c-1.91 0-3.78-.51-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.6 10.6 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.68 10.59zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+        </div>
+        <div class="social-card-info">
+          <h4>واتساب</h4>
+          <span>تواصل مباشر</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand brand-en">SOLIS &amp; LUNA</div>
+    <p class="footer-text">متجر هدايا وإكسسوارات الكابلز — توصيل لجميع المحافظات</p>
+    <p style="font-size: 14px; color: var(--text-secondary);">© 2026 SOLIS &amp; LUNA. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Bottom Left) -->
+  <a href="https://wa.me/201019665650" target="_blank" rel="noopener" class="floating-wa" aria-label="تواصل واتساب">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.01 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.74 12.74 0 0 0 6.24 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05A12.71 12.71 0 0 0 16.01 3.2zm0 23.4c-1.91 0-3.78-.51-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.6 10.6 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.68 10.59zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+    <span>واتساب SOLIS &amp; LUNA</span>
+  </a>
+
+  <!-- Quick Order Modal -->
+  <div id="orderModal" class="modal-backdrop" onclick="if(event.target===this) closeOrderModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>طلب أوردر — SOLIS &amp; LUNA</h3>
+        <button type="button" class="btn-close" onclick="closeOrderModal()">×</button>
+      </div>
+
+      <div class="order-summary-box">
+        <div>
+          <div class="order-summary-title" id="orderProductName">اسم المنتج</div>
+          <small style="color: var(--text-secondary);" id="orderUnitPrice">سعر القطعة: 0 ج.م</small>
+        </div>
+        <div class="order-summary-total" id="orderTotalPrice">0 ج.م</div>
+      </div>
+
+      <div class="order-shipping-note" id="orderShippingNote">الشحن بيتحدد على واتساب حسب المحافظة.<br />التوصيل: القاهرة والجيزة من ٢٤ لـ٤٨ ساعة، وباقي المحافظات من ٣ لـ٥ أيام.</div>
+
+      <form id="quickOrderForm" onsubmit="submitQuickOrder(event)">
+        <div class="form-group">
+          <label for="custName">الاسم *</label>
+          <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك الكامل" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone">رقم الموبايل *</label>
+          <input type="tel" id="custPhone" class="form-control" placeholder="010xxxxxxxx" required />
+        </div>
+
+        <div class="form-group">
+          <label>المحافظة (يوجد توصيل) *</label>
+          <div class="gov-quick" id="govQuick" role="group" aria-label="المحافظة">
+            <button type="button" class="gov-chip" data-gov="القاهرة" onclick="pickGov(this)">القاهرة</button>
+            <button type="button" class="gov-chip" data-gov="الجيزة" onclick="pickGov(this)">الجيزة</button>
+            <button type="button" class="gov-chip" data-gov="__other" onclick="pickGov(this)">محافظة أخرى</button>
+          </div>
+          <input type="text" id="custGovOther" class="form-control" placeholder="اكتب اسم المحافظة" style="display: none; margin-top: 10px;" oninput="clearGovError()" />
+          <div class="gov-error" id="custGovError">اختار المحافظة الأول.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="custAddress">العنوان بالتفصيل للتوصيل *</label>
+          <input type="text" id="custAddress" class="form-control" placeholder="المنطقة / الشارع / رقم المنزل" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custPayment">طريقة الدفع *</label>
+          <select id="custPayment" class="form-control" onchange="togglePaymentDetails()" required>
+            <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+            <option value="فودافون كاش">فودافون كاش</option>
+            <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+          </select>
+        </div>
+
+        <div id="paymentInfoBox" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-accent); border-radius: 12px; padding: 12px 14px; margin-bottom: 13px; font-size: 14px;">
+          <div id="paymentInfoText" style="font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;"></div>
+          <div id="paymentInfoSub" style="color: var(--text-secondary);">يرجى إرفاق سكرين شوت التحويل في محادثة واتساب بعد إرسال الطلب.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderQty">الكمية</label>
+          <input type="number" id="orderQty" class="form-control" value="1" min="1" max="50" oninput="updateOrderTotal()" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custNotes">ملاحظة</label>
+          <textarea id="custNotes" class="form-control" placeholder="اكتب أي ملاحظة أو تفاصيل خاصة بالطلب"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-wa">
+          إرسال الأوردر على واتساب الآن
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Fixed Catalog: eight products - the bouquet necklace (سلسلة البوكيه الترند), the lazordi necklace + ring set (انسيال وخاتم لازوردي), the infinity necklace (سلسلة انفنتي), the all-trends bundle (كل التريندات في عرض واحد), the glow butterfly necklace (السلسلة الفراشة المضيئة), the 4-piece gold chain set (طقم السلاسل الذهبي), the couples Ayat al-Kursi bangle set (عرض الكابلز) and the men Lacoste bracelet + ring set (ال لاكوست) (Controlled exclusively by store owner)
+    const PRODUCTS = [
+      {
+        id: 9,
+        title: "ال لاكوست 🐊 — أسورة وخاتم",
+        price: 299,
+        oldPrice: 385,
+        category: "أطقم",
+        desc: "طقم لاكوست رجالي ستانلس ستيل: أسورة وخاتم، والخاتم متوفر بمقاسات، العرض كله بـ 299 ج.م بدل 385 ج.م.",
+        images: [
+          "images/9-1.webp",
+          "images/9-2.webp",
+          "images/9-3.webp",
+        ]
+      },
+      {
+        id: 6,
+        title: "السلسلة الفراشة المضيئة 🦋",
+        price: 210,
+        category: "سلاسل",
+        shot: "اللي بيظهر في الصور: السلسلة في التغليف، وشكلها وهي منورة في الضلمة.",
+        desc: "سلسلة ستانلس ستيل بتعليقة فراشة مضيئة، بتتعرض للنور شوية وبعدها بتنور في الضلمة.",
+        images: [
+          "images/6-1.webp",
+          "images/6-2.webp",
+          "images/6-3.webp",
+        ]
+      },
+      {
+        id: 8,
+        title: "عرض الكابلز — أسورة آية الكرسي ✨",
+        price: 299,
+        oldPrice: 345,
+        category: "أطقم",
+        desc: "عرض كابلز كامل: أسورتين آية الكرسي محفور عليهم، ومعاهم أسورتين عقدة، واحدة بكورد والتانية بسلسلة، كله بـ 299 ج.م بدل 345 ج.م.",
+        images: [
+          "images/8-1.webp",
+          "images/8-2.webp",
+        ]
+      },
+      {
+        id: 2,
+        title: "سلسلة البوكيه الترند",
+        price: 130,
+        oldPrice: 199,
+        category: "سلاسل",
+        desc: "سلسلة ذهبية بتعليقة بوكيه ورد بتفاصيل مطلية بالذهبي وفصوص وردية لامعة، تصميم ترند ومناسبة كهدية للكابلز، كله بـ 130 ج.م بدل 199 ج.م.",
+        images: [
+          "images/2-1.webp",
+          "images/2-2.webp"
+        ]
+      },
+      {
+        id: 5,
+        title: "كل التريندات في عرض واحد 🎁",
+        price: 499,
+        category: "أطقم",
+        shot: "اللي في الباندل: سلسلة، انسيال، خاتم لازوردي، خاتم ٤ قطع بالفص الكبير (أعلى خامة)، أسورة آية الكرسي.",
+        images: [
+          "images/5-1.webp",
+          "images/5-2.webp",
+          "images/5-3.webp",
+        ]
+      },
+      {
+        id: 7,
+        title: "طقم السلاسل الذهبي — ٤ قطع ✨",
+        price: 210,
+        category: "أطقم",
+        shot: "اللي بيظهر في الصور: السلسلة بقلب والتعليقة المستطيلة على المانيكان.",
+        desc: "طقم 4 قطع: سلسلة سبيكة، سلسلة دورين ظهر حية ومربع، وسلسلة قلب مفرغ، كله بـ 210 ج.م.",
+        images: [
+          "images/7-1.webp",
+          "images/7-2.webp",
+        ]
+      },
+      {
+        id: 4,
+        title: "سلسلة انفنتي ♾️",
+        price: 155,
+        category: "سلاسل",
+        desc: "سلسلة بتعليقة إنفنتي ذهبية اللون بفصوص لامعة، تصميم ناعم وبسيط يناسب الهدايا والاستخدام اليومي.",
+        images: [
+          "images/4-1.webp"
+        ]
+      },
+      {
+        id: 3,
+        title: "انسيال وخاتم لازوردي ❄️",
+        price: 200,
+        category: "أطقم",
+        desc: "انسيال وخاتم بتصميم لازوردي وفصوص ماسية لامعة، مصنوعين من الستانلس ستيل المقاوم للصدأ، مش بيتغير لونهم ولا بيعملوا حساسية، ومناسبين للاستخدام اليومي.",
+        images: [
+          "images/3-1.webp",
+          "images/3-2.webp"
+        ]
+      }
+    ];
+
+    let selectedProduct = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function setTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName);
+      localStorage.setItem('solis_luna_theme', themeName);
+      document.querySelectorAll('[data-theme-choice]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === themeName);
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PRODUCTS.map((p, idx) => `
+        <div class="product-card">
+          <div class="product-img-wrap" id="media-box-${p.id}">
+            <img id="img-${p.id}" src="${(p.images && p.images[0]) || p.image}" alt="${p.title}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${idx === 0 ? 'high' : 'auto'}" />
+            ${p.video ? `<video id="vid-${p.id}" src="${p.video}" controls playsinline preload="metadata" loop style="display:none;"></video>` : ''}
+            <span class="product-badge">${p.category}</span>
+            ${p.oldPrice ? `<span class="product-badge offer">خصم ${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ''}
+            ${p.images && p.images.length > 1 ? `
+              <div class="media-switch-group" role="group" aria-label="اختيار الصورة">
+                ${p.images.map((src, i) => `<button type="button" id="pick-${p.id}-${i}" class="media-tab-btn${i === 0 ? ' active' : ''}" aria-label="الصورة ${i + 1}" aria-pressed="${i === 0}" onclick="showProductImage(${p.id}, ${i})">${i + 1}</button>`).join('')}
+              </div>
+            ` : ''}
+            ${p.video ? `
+              <div class="media-switch-group" role="group" aria-label="عرض الصورة أو الفيديو">
+                <button type="button" id="btn-img-${p.id}" class="media-tab-btn active" onclick="showProductMedia(${p.id}, 'image')">الصورة</button>
+                <button type="button" id="btn-vid-${p.id}" class="media-tab-btn" onclick="showProductMedia(${p.id}, 'video')">▶ الفيديو</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">${p.title}</h3>
+            ${p.desc ? '<p class="product-desc">' + p.desc + '</p>' : ''}
+            ${p.shot ? `<p class="product-shot-note">${p.shot}</p>` : ''}
+            <div class="product-delivery-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>متاح التوصيل لجميع المحافظات</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
+              <button type="button" class="btn-order" onclick="openOrderModal(${p.id})">اطلب الآن</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Show one product photo at a time (1 / 2), never side by side
+    function showProductImage(id, index) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p || !p.images || !p.images[index]) return;
+      const imgEl = document.getElementById('img-' + id);
+      if (!imgEl) return;
+      imgEl.src = p.images[index];
+      imgEl.alt = p.title;
+      p.images.forEach((_, i) => {
+        const btn = document.getElementById('pick-' + id + '-' + i);
+        if (!btn) return;
+        btn.classList.toggle('active', i === index);
+        btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      });
+    }
+
+    // Switch cleanly between Image and Video when user clicks either option
+    function showProductMedia(id, mode) {
+      const imgEl = document.getElementById('img-' + id);
+      const vidEl = document.getElementById('vid-' + id);
+      const btnImg = document.getElementById('btn-img-' + id);
+      const btnVid = document.getElementById('btn-vid-' + id);
+      if (!imgEl || !vidEl) return;
+
+      if (mode === 'video') {
+        imgEl.style.display = 'none';
+        vidEl.style.display = 'block';
+        if (btnImg) btnImg.classList.remove('active');
+        if (btnVid) btnVid.classList.add('active');
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.pause();
+        vidEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        if (btnVid) btnVid.classList.remove('active');
+        if (btnImg) btnImg.classList.add('active');
+      }
+    }
+
+    // 1. Dhikr Banner: Shows ONCE per entry/visit for 10 seconds, matched to site colors
+    function hideDhikrBanner() {
+      const b = document.getElementById('dhikrBanner');
+      if (b) b.classList.remove('show');
+    }
+
+    (function initDhikrBanner() {
+      const sessionKey = 'solis_luna_dhikr_shown_session';
+      if (sessionStorage.getItem(sessionKey)) return;
+      sessionStorage.setItem(sessionKey, '1');
+
+      setTimeout(() => {
+        const b = document.getElementById('dhikrBanner');
+        if (b) b.classList.add('show');
+      }, 200);
+
+      setTimeout(() => {
+        hideDhikrBanner();
+      }, 10200);
+    })();
+
+    // 3. Order Modal & Automatic WhatsApp Redirect
+    const PAYMENT_CONFIG = {
+      vodafoneCash: "01019665650",
+      instapayHandle: "solisandluna@instapay"
+    };
+
+    function togglePaymentDetails() {
+      const method = document.getElementById('custPayment').value;
+      const box = document.getElementById('paymentInfoBox');
+      const titleEl = document.getElementById('paymentInfoText');
+
+      if (method === 'فودافون كاش') {
+        box.style.display = 'block';
+        titleEl.textContent = `رقم فودافون كاش للتحويل: ${PAYMENT_CONFIG.vodafoneCash}`;
+      } else if (method === 'إنستا باي (InstaPay)') {
+        box.style.display = 'block';
+        titleEl.textContent = `عنوان / رقم إنستا باي: ${PAYMENT_CONFIG.instapayHandle}`;
+      } else {
+        box.style.display = 'none';
+        titleEl.textContent = '';
+      }
+    }
+
+    function openOrderModal(productId) {
+      selectedProduct = PRODUCTS.find(p => p.id === productId);
+      if (!selectedProduct) return;
+      document.getElementById('orderProductName').textContent = selectedProduct.title;
+      document.getElementById('orderUnitPrice').textContent = `سعر القطعة: ${selectedProduct.price} ج.م`;
+      document.getElementById('orderQty').value = 1;
+      document.getElementById('custPayment').value = 'الدفع عند الاستلام';
+      togglePaymentDetails();
+      updateOrderTotal();
+      document.getElementById('orderModal').classList.add('open');
+      updateFloatingWa();
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('open');
+      updateFloatingWa();
+    }
+
+    function updateOrderTotal() {
+      if (!selectedProduct) return;
+      const qty = Math.max(1, parseInt(document.getElementById('orderQty').value, 10) || 1);
+      const total = selectedProduct.price * qty;
+      document.getElementById('orderTotalPrice').textContent = total + ' ج.م';
+    }
+
+    function pickGov(btn) {
+      document.querySelectorAll('#govQuick .gov-chip').forEach(function (chip) {
+        chip.classList.remove('is-active');
+      });
+      btn.classList.add('is-active');
+      const otherInput = document.getElementById('custGovOther');
+      if (btn.dataset.gov === '__other') {
+        otherInput.style.display = 'block';
+        otherInput.focus();
+      } else {
+        otherInput.style.display = 'none';
+        otherInput.value = '';
+      }
+      clearGovError();
+    }
+
+    function getSelectedGov() {
+      const active = document.querySelector('#govQuick .gov-chip.is-active');
+      if (!active) return '';
+      if (active.dataset.gov === '__other') {
+        return document.getElementById('custGovOther').value.trim();
+      }
+      return active.dataset.gov;
+    }
+
+    function clearGovError() {
+      const govErr = document.getElementById('custGovError');
+      if (govErr) govErr.classList.remove('is-visible');
+    }
+
+    function submitQuickOrder(e) {
+      e.preventDefault();
+      if (!selectedProduct) return;
+
+      const gov = getSelectedGov();
+      const govErr = document.getElementById('custGovError');
+      if (!gov) {
+        if (govErr) govErr.classList.add('is-visible');
+        const activeGov = document.querySelector('#govQuick .gov-chip.is-active');
+        if (activeGov && activeGov.dataset.gov === '__other') {
+          document.getElementById('custGovOther').focus();
+        } else {
+          document.getElementById('govQuick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+        return;
+      }
+      if (govErr) govErr.classList.remove('is-visible');
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const paymentMethod = document.getElementById('custPayment').value;
+      const qty = Math.max(1, parseInt(document.getElementById('orderQty').value, 10) || 1);
+      const notes = document.getElementById('custNotes').value.trim();
+      const total = selectedProduct.price * qty;
+
+      const message =
+        `أوردر جديد من SOLIS & LUNA
+` +
+        `--------------------------
+` +
+        `• المنتج: ${selectedProduct.title}
+` +
+        `• الكمية: ${qty}
+` +
+        `• إجمالي المنتجات (بدون الشحن): ${total} ج.م
+` +
+        `• طريقة الدفع: ${paymentMethod}
+` +
+        `--------------------------
+` +
+        `• الاسم: ${name}
+` +
+        `• رقم الموبايل: ${phone}
+` +
+        `• المحافظة (توصيل): ${gov}
+` +
+        `• العنوان: ${address}
+` +
+        (notes ? `• ملاحظة: ${notes}
+` : '');
+
+      const waUrl = `https://wa.me/201019665650?text=${encodeURIComponent(message)}`;
+      closeOrderModal();
+      const win = window.open(waUrl, '_blank');
+      if (!win) {
+        window.location.href = waUrl;
+      }
+    }
+
+    function submitCustomerSuggestion(e) {
+      e.preventDefault();
+      const name = document.getElementById('sugName').value.trim();
+      const phone = document.getElementById('sugPhone').value.trim();
+      const text = document.getElementById('sugText').value.trim();
+
+      const msg =
+        `اقتراح لخدمة العملاء - SOLIS & LUNA
+` +
+        `--------------------------
+` +
+        `• الاسم: ${name}
+` +
+        `• رقم الموبايل: ${phone}
+` +
+        `• الاقتراح: ${text}`;
+
+      const waUrl = `https://wa.me/201019665650?text=${encodeURIComponent(msg)}`;
+      const win = window.open(waUrl, '_blank');
+      if (!win) {
+        window.location.href = waUrl;
+      }
+      document.getElementById('customerSuggestionForm').reset();
+      showToast('تم تجهيز اقتراحك لخدمة العملاء');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileDrawer').classList.remove('open');
+    }
+
+    // Keep the floating WhatsApp button clear of any "اطلب الآن" button
+    function updateFloatingWa() {
+      const fab = document.querySelector('.floating-wa');
+      if (!fab) return;
+      const modal = document.getElementById('orderModal');
+      if (modal && modal.classList.contains('open')) {
+        fab.classList.add('is-hidden');
+        return;
+      }
+      const f = fab.getBoundingClientRect();
+      const pad = 12;
+      let hit = false;
+      document.querySelectorAll('.btn-order, .btn-submit-wa').forEach(btn => {
+        const r = btn.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight || r.width === 0) return;
+        if (r.left < f.right + pad && r.right > f.left - pad && r.top < f.bottom + pad && r.bottom > f.top - pad) hit = true;
+      });
+      fab.classList.toggle('is-hidden', hit);
+    }
+
+    // Initialize Page
+    const savedTheme = localStorage.getItem('solis_luna_theme') || 'dark';
+    setTheme(savedTheme);
+    renderProducts();
+    window.addEventListener('scroll', updateFloatingWa, { passive: true });
+    window.addEventListener('resize', updateFloatingWa);
+    updateFloatingWa();
+  </script>
+</body>
+</html>
