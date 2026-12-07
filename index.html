@@ -1014,6 +1014,48 @@
       color: var(--text-primary);
     }
 
+    .gov-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gov-chip {
+      flex: 1 1 auto;
+      min-width: 92px;
+      padding: 11px 14px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .gov-chip:hover {
+      border-color: var(--border-accent);
+    }
+
+    .gov-chip.is-active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .gov-error {
+      display: none;
+      margin-top: 8px;
+      color: #f87171;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .gov-error.is-visible {
+      display: block;
+    }
+
     select.form-control {
       cursor: pointer;
     }
@@ -1285,7 +1327,7 @@
         <div class="order-summary-total" id="orderTotalPrice">0 ج.م</div>
       </div>
 
-      <div class="order-shipping-note" id="orderShippingNote">الشحن بيتحدد على واتساب حسب المحافظة.<br />ومدة التوصيل بتتحدد حسب المحافظة على واتساب.</div>
+      <div class="order-shipping-note" id="orderShippingNote">الشحن بيتحدد على واتساب حسب المحافظة.<br />التوصيل: القاهرة والجيزة من ٢٤ لـ٤٨ ساعة، وباقي المحافظات من ٣ لـ٥ أيام.</div>
 
       <form id="quickOrderForm" onsubmit="submitQuickOrder(event)">
         <div class="form-group">
@@ -1299,37 +1341,14 @@
         </div>
 
         <div class="form-group">
-          <label for="custGov">المحافظة (يوجد توصيل) *</label>
-          <select id="custGov" class="form-control" required>
-            <option value="">اختر المحافظة للتوصيل</option>
-            <option value="القاهرة">القاهرة</option>
-            <option value="الجيزة">الجيزة</option>
-            <option value="الإسكندرية">الإسكندرية</option>
-            <option value="الدقهلية">الدقهلية</option>
-            <option value="الشرقية">الشرقية</option>
-            <option value="القليوبية">القليوبية</option>
-            <option value="الغربية">الغربية</option>
-            <option value="المنوفية">المنوفية</option>
-            <option value="البحيرة">البحيرة</option>
-            <option value="كفر الشيخ">كفر الشيخ</option>
-            <option value="دمياط">دمياط</option>
-            <option value="بورسعيد">بورسعيد</option>
-            <option value="الإسماعيلية">الإسماعيلية</option>
-            <option value="السويس">السويس</option>
-            <option value="الفيوم">الفيوم</option>
-            <option value="بني سويف">بني سويف</option>
-            <option value="المنيا">المنيا</option>
-            <option value="أسيوط">أسيوط</option>
-            <option value="سوهاج">سوهاج</option>
-            <option value="قنا">قنا</option>
-            <option value="الأقصر">الأقصر</option>
-            <option value="أسوان">أسوان</option>
-            <option value="البحر الأحمر">البحر الأحمر</option>
-            <option value="مطروح">مطروح</option>
-            <option value="الوادي الجديد">الوادي الجديد</option>
-            <option value="شمال سيناء">شمال سيناء</option>
-            <option value="جنوب سيناء">جنوب سيناء</option>
-          </select>
+          <label>المحافظة (يوجد توصيل) *</label>
+          <div class="gov-quick" id="govQuick" role="group" aria-label="المحافظة">
+            <button type="button" class="gov-chip" data-gov="القاهرة" onclick="pickGov(this)">القاهرة</button>
+            <button type="button" class="gov-chip" data-gov="الجيزة" onclick="pickGov(this)">الجيزة</button>
+            <button type="button" class="gov-chip" data-gov="__other" onclick="pickGov(this)">محافظة أخرى</button>
+          </div>
+          <input type="text" id="custGovOther" class="form-control" placeholder="اكتب اسم المحافظة" style="display: none; margin-top: 10px;" oninput="clearGovError()" />
+          <div class="gov-error" id="custGovError">اختار المحافظة الأول.</div>
         </div>
 
         <div class="form-group">
@@ -1636,13 +1655,56 @@
       document.getElementById('orderTotalPrice').textContent = total + ' ج.م';
     }
 
+    function pickGov(btn) {
+      document.querySelectorAll('#govQuick .gov-chip').forEach(function (chip) {
+        chip.classList.remove('is-active');
+      });
+      btn.classList.add('is-active');
+      const otherInput = document.getElementById('custGovOther');
+      if (btn.dataset.gov === '__other') {
+        otherInput.style.display = 'block';
+        otherInput.focus();
+      } else {
+        otherInput.style.display = 'none';
+        otherInput.value = '';
+      }
+      clearGovError();
+    }
+
+    function getSelectedGov() {
+      const active = document.querySelector('#govQuick .gov-chip.is-active');
+      if (!active) return '';
+      if (active.dataset.gov === '__other') {
+        return document.getElementById('custGovOther').value.trim();
+      }
+      return active.dataset.gov;
+    }
+
+    function clearGovError() {
+      const govErr = document.getElementById('custGovError');
+      if (govErr) govErr.classList.remove('is-visible');
+    }
+
     function submitQuickOrder(e) {
       e.preventDefault();
       if (!selectedProduct) return;
 
+      const gov = getSelectedGov();
+      const govErr = document.getElementById('custGovError');
+      if (!gov) {
+        if (govErr) govErr.classList.add('is-visible');
+        const activeGov = document.querySelector('#govQuick .gov-chip.is-active');
+        if (activeGov && activeGov.dataset.gov === '__other') {
+          document.getElementById('custGovOther').focus();
+        } else {
+          document.getElementById('govQuick').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+        return;
+      }
+      if (govErr) govErr.classList.remove('is-visible');
+
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
-      const gov = document.getElementById('custGov').value.trim();
       const address = document.getElementById('custAddress').value.trim();
       const paymentMethod = document.getElementById('custPayment').value;
       const qty = Math.max(1, parseInt(document.getElementById('orderQty').value, 10) || 1);
