@@ -1342,7 +1342,7 @@
         </div>
 
         <div class="form-group">
-          <label>المحافظة (يوجد توصيل) *</label>
+          <label id="govLabel">المحافظة (يوجد توصيل) *</label>
           <div class="gov-quick" id="govQuick" role="group" aria-label="المحافظة">
             <button type="button" class="gov-chip" data-gov="القاهرة" onclick="pickGov(this)">القاهرة</button>
             <button type="button" class="gov-chip" data-gov="الجيزة" onclick="pickGov(this)">الجيزة</button>
@@ -1353,7 +1353,7 @@
         </div>
 
         <div class="form-group">
-          <label for="custAddress">العنوان بالتفصيل للتوصيل *</label>
+          <label for="custAddress" id="addressLabel">العنوان بالتفصيل للتوصيل *</label>
           <input type="text" id="custAddress" class="form-control" placeholder="المنطقة / الشارع / رقم المنزل" required />
         </div>
 
@@ -1364,6 +1364,7 @@
             <option value="فودافون كاش">فودافون كاش</option>
             <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
             <option value="أوبر طرد" id="payUberOption" hidden disabled>أوبر طرد (القاهرة والجيزة)</option>
+            <option value="استلام من المقر" id="payPickupOption">استلام من المقر (الجمالية)</option>
           </select>
         </div>
 
@@ -1373,6 +1374,8 @@
         </div>
 
         <div id="uberPaymentNote" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-accent); border-radius: 12px; padding: 12px 14px; margin-bottom: 13px; font-size: 14px; line-height: 1.7; color: var(--text-secondary);">السواق بيبقى واقف معايا والأوردر في إيدي. أول ما تحوّل المبلغ على فودافون كاش أو إنستاباي، أسلّمهوله على طول.</div>
+
+        <div id="pickupPaymentNote" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-accent); border-radius: 12px; padding: 12px 14px; margin-bottom: 13px; font-size: 14px; line-height: 1.7; color: var(--text-secondary);">بجوار مركز شباب الجمالية بالدراسة. الميعاد بيتحدد على واتساب بعد تأكيد الأوردر، ومفيش مصاريف شحن.</div>
 
         <div class="form-group">
           <label for="orderQty">الكمية</label>
@@ -1636,13 +1639,34 @@
       togglePaymentDetails();
     }
 
+    function isPickupSelected() {
+      return document.getElementById('custPayment').value === 'استلام من المقر';
+    }
+
+    function applyPickupOptionality() {
+      const pickup = isPickupSelected();
+      const addr = document.getElementById('custAddress');
+      const addrLabel = document.getElementById('addressLabel');
+      const govLabel = document.getElementById('govLabel');
+      if (addr) addr.required = !pickup;
+      if (addrLabel) addrLabel.textContent = pickup ? 'العنوان بالتفصيل للتوصيل' : 'العنوان بالتفصيل للتوصيل *';
+      if (govLabel) govLabel.textContent = pickup ? 'المحافظة (يوجد توصيل)' : 'المحافظة (يوجد توصيل) *';
+      if (pickup) {
+        const govErr = document.getElementById('custGovError');
+        if (govErr) govErr.classList.remove('is-visible');
+      }
+    }
+
     function togglePaymentDetails() {
       const method = document.getElementById('custPayment').value;
       const box = document.getElementById('paymentInfoBox');
       const titleEl = document.getElementById('paymentInfoText');
       const uberNote = document.getElementById('uberPaymentNote');
+      const pickupNote = document.getElementById('pickupPaymentNote');
 
       if (uberNote) uberNote.style.display = (method === 'أوبر طرد') ? 'block' : 'none';
+      if (pickupNote) pickupNote.style.display = (method === 'استلام من المقر') ? 'block' : 'none';
+      applyPickupOptionality();
 
       if (method === 'فودافون كاش') {
         box.style.display = 'block';
@@ -1716,9 +1740,10 @@
       e.preventDefault();
       if (!selectedProduct) return;
 
+      const pickup = isPickupSelected();
       const gov = getSelectedGov();
       const govErr = document.getElementById('custGovError');
-      if (!gov) {
+      if (!pickup && !gov) {
         if (govErr) govErr.classList.add('is-visible');
         const activeGov = document.querySelector('#govQuick .gov-chip.is-active');
         if (activeGov && activeGov.dataset.gov === '__other') {
@@ -1757,9 +1782,9 @@
 ` +
         `• رقم الموبايل: ${phone}
 ` +
-        `• المحافظة (توصيل): ${gov}
+        `• المحافظة (توصيل): ${gov || (pickup ? 'استلام من المقر (الجمالية)' : '')}
 ` +
-        `• العنوان: ${address}
+        `• العنوان: ${address || (pickup ? '—' : '')}
 ` +
         (notes ? `• ملاحظة: ${notes}
 ` : '');
