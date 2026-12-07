@@ -1356,7 +1356,7 @@
             <button type="button" class="gov-chip" data-gov="الجيزة" onclick="pickGov(this)">الجيزة<span class="gov-price">٧٠ ج.م</span></button>
             <button type="button" class="gov-chip" data-gov="__other" onclick="pickGov(this)">محافظة أخرى</button>
           </div>
-          <input type="text" id="custGovOther" class="form-control" placeholder="اكتب اسم المحافظة" style="display: none; margin-top: 10px;" oninput="clearGovError()" />
+          <input type="text" id="custGovOther" class="form-control" placeholder="اكتب اسم المحافظة" style="display: none; margin-top: 10px;" oninput="clearGovError(); syncUberPayment();" />
           <div class="gov-error" id="custGovError">اختار المحافظة الأول.</div>
         </div>
 
@@ -1371,6 +1371,7 @@
             <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
             <option value="فودافون كاش">فودافون كاش</option>
             <option value="إنستا باي (InstaPay)">إنستا باي (InstaPay)</option>
+            <option value="أوبر طرد" id="payUberOption" hidden disabled>أوبر طرد (القاهرة والجيزة)</option>
           </select>
         </div>
 
@@ -1378,6 +1379,8 @@
           <div id="paymentInfoText" style="font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;"></div>
           <div id="paymentInfoSub" style="color: var(--text-secondary);">يرجى إرفاق سكرين شوت التحويل في محادثة واتساب بعد إرسال الطلب.</div>
         </div>
+
+        <div id="uberPaymentNote" style="display: none; background: var(--bg-secondary); border: 1px solid var(--border-accent); border-radius: 12px; padding: 12px 14px; margin-bottom: 13px; font-size: 14px; line-height: 1.7; color: var(--text-secondary);">تحوّل المبلغ على فودافون كاش أو إنستاباي الأول، وبعدها تطلب أوبر طرد من عندك، والسواق يستلم الأوردر ويوصلهولك.</div>
 
         <div class="form-group">
           <label for="orderQty">الكمية</label>
@@ -1622,10 +1625,32 @@
       instapayHandle: "solisandluna@instapay"
     };
 
+    function uberAllowedForGov() {
+      const active = document.querySelector('#govQuick .gov-chip.is-active');
+      return !!active && (active.dataset.gov === 'القاهرة' || active.dataset.gov === 'الجيزة');
+    }
+
+    function syncUberPayment() {
+      const sel = document.getElementById('custPayment');
+      const opt = document.getElementById('payUberOption');
+      if (!sel || !opt) return;
+      const allowed = uberAllowedForGov();
+      opt.hidden = !allowed;
+      opt.disabled = !allowed;
+      opt.style.display = allowed ? '' : 'none';
+      if (!allowed && sel.value === 'أوبر طرد') {
+        sel.value = 'الدفع عند الاستلام';
+      }
+      togglePaymentDetails();
+    }
+
     function togglePaymentDetails() {
       const method = document.getElementById('custPayment').value;
       const box = document.getElementById('paymentInfoBox');
       const titleEl = document.getElementById('paymentInfoText');
+      const uberNote = document.getElementById('uberPaymentNote');
+
+      if (uberNote) uberNote.style.display = (method === 'أوبر طرد') ? 'block' : 'none';
 
       if (method === 'فودافون كاش') {
         box.style.display = 'block';
@@ -1646,7 +1671,7 @@
       document.getElementById('orderUnitPrice').textContent = `سعر القطعة: ${selectedProduct.price} ج.م`;
       document.getElementById('orderQty').value = 1;
       document.getElementById('custPayment').value = 'الدفع عند الاستلام';
-      togglePaymentDetails();
+      syncUberPayment();
       updateOrderTotal();
       document.getElementById('orderModal').classList.add('open');
       updateFloatingWa();
@@ -1678,6 +1703,7 @@
         otherInput.value = '';
       }
       clearGovError();
+      syncUberPayment();
     }
 
     function getSelectedGov() {
