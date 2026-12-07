@@ -1044,6 +1044,15 @@
       color: var(--accent-gold);
     }
 
+    .gov-price {
+      display: inline-block;
+      margin-inline-start: 6px;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.65;
+      letter-spacing: 0;
+    }
+
     .gov-error {
       display: none;
       margin-top: 8px;
@@ -1327,7 +1336,7 @@
         <div class="order-summary-total" id="orderTotalPrice">0 ج.م</div>
       </div>
 
-      <div class="order-shipping-note" id="orderShippingNote">الشحن بيتحدد على واتساب حسب المحافظة.<br />التوصيل: القاهرة والجيزة من ٢٤ لـ٤٨ ساعة، وباقي المحافظات من ٣ لـ٥ أيام.</div>
+      <div class="order-shipping-note" id="orderShippingNote">الشحن بيتحدد على واتساب حسب المحافظة.<br />التوصيل: القاهرة والجيزة خلال ٤٨ ساعة، وباقي المحافظات خلال ٥ أيام.</div>
 
       <form id="quickOrderForm" onsubmit="submitQuickOrder(event)">
         <div class="form-group">
@@ -1343,8 +1352,8 @@
         <div class="form-group">
           <label>المحافظة (يوجد توصيل) *</label>
           <div class="gov-quick" id="govQuick" role="group" aria-label="المحافظة">
-            <button type="button" class="gov-chip" data-gov="القاهرة" onclick="pickGov(this)">القاهرة</button>
-            <button type="button" class="gov-chip" data-gov="الجيزة" onclick="pickGov(this)">الجيزة</button>
+            <button type="button" class="gov-chip" data-gov="القاهرة" onclick="pickGov(this)">القاهرة<span class="gov-price">٥٠ ج.م</span></button>
+            <button type="button" class="gov-chip" data-gov="الجيزة" onclick="pickGov(this)">الجيزة<span class="gov-price">٧٠ ج.م</span></button>
             <button type="button" class="gov-chip" data-gov="__other" onclick="pickGov(this)">محافظة أخرى</button>
           </div>
           <input type="text" id="custGovOther" class="form-control" placeholder="اكتب اسم المحافظة" style="display: none; margin-top: 10px;" oninput="clearGovError()" />
