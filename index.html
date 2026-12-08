@@ -1335,6 +1335,11 @@
       <div class="order-shipping-note" id="orderShippingNote"><strong>الشحن عبر إيزي بوكس:</strong><br />القاهرة والجيزة: 85 ج.م — خلال يومين<br />الإسكندرية، كفر الشيخ، المنوفية، المنصورة: 95 ج.م — خلال 3 أيام<br />الأقاليم البعيدة: يبدأ من 145 ج.م — خلال 5 أيام<br />باقي المحافظات: سعر الشحن بيتحدد حسب المحافظة</div>
 
       <form id="quickOrderForm" onsubmit="submitQuickOrder(event)">
+        <div class="form-group" id="ringSizeGroup" style="display: none;">
+          <label for="custRingSize" id="ringSizeLabel">مقاس الخاتم *</label>
+          <input type="text" id="custRingSize" class="form-control" placeholder="اكتب مقاس الخاتم" oninput="clearRingError()" />
+          <div class="gov-error" id="custRingError">اكتب مقاس الخاتم الأول.</div>
+        </div>
         <div class="form-group">
           <label for="custName">الاسم *</label>
           <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك الكامل" required />
@@ -1410,6 +1415,7 @@
         oldPrice: 385,
         category: "أطقم",
         desc: "طقم لاكوست رجالي ستانلس ستيل: أسورة وخاتم، والخاتم متوفر بمقاسات، العرض كله بـ 299 ج.م بدل 385 ج.م. فاضل منه عدد محدود، الحق قبل ما يخلص",
+        ring: true,
         images: [
           "images/9-1.webp",
           "images/9-2.webp",
@@ -1493,6 +1499,7 @@
         price: 200,
         category: "أطقم",
         desc: "انسيال وخاتم بتصميم لازوردي وفصوص ماسية لامعة، مصنوعين من الستانلس ستيل المقاوم للصدأ، مش بيتغير لونهم ولا بيعملوا حساسية، ومناسبين للاستخدام اليومي.",
+        ring: true,
         images: [
           "images/3-1.webp",
           "images/3-2.webp"
@@ -1686,6 +1693,13 @@
       document.getElementById('orderUnitPrice').textContent = `سعر القطعة: ${selectedProduct.price} ج.م`;
       document.getElementById('orderQty').value = 1;
       document.getElementById('custPayment').value = 'الدفع عند الاستلام';
+      const ringGroup = document.getElementById('ringSizeGroup');
+      const ringSelect = document.getElementById('custRingSize');
+      const hasRing = !!selectedProduct.ring;
+      ringGroup.style.display = hasRing ? '' : 'none';
+      ringSelect.setAttribute('aria-required', hasRing ? 'true' : 'false');
+      ringSelect.value = '';
+      clearRingError();
       syncUberPayment();
       updateOrderTotal();
       document.getElementById('orderModal').classList.add('open');
@@ -1735,6 +1749,11 @@
       if (govErr) govErr.classList.remove('is-visible');
     }
 
+    function clearRingError() {
+      const ringErr = document.getElementById('custRingError');
+      if (ringErr) ringErr.classList.remove('is-visible');
+    }
+
     function submitQuickOrder(e) {
       e.preventDefault();
       if (!selectedProduct) return;
@@ -1772,6 +1791,16 @@
         govErr.textContent = govDefaultMsg;
       }
 
+      const ringSelectEl = document.getElementById('custRingSize');
+      const ringErr = document.getElementById('custRingError');
+      if (selectedProduct.ring && !ringSelectEl.value.trim()) {
+        if (ringErr) ringErr.classList.add('is-visible');
+        document.getElementById('ringSizeGroup').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      if (ringErr) ringErr.classList.remove('is-visible');
+      const ringSize = selectedProduct.ring ? ringSelectEl.value.trim() : '';
+
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
@@ -1803,6 +1832,8 @@
 ` +
         `• العنوان: ${address || (pickup ? '—' : '')}
 ` +
+        (ringSize ? `• مقاس الخاتم: ${ringSize}
+` : '') +
         (notes ? `• ملاحظة: ${notes}
 ` : '');
 
