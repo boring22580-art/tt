@@ -1337,6 +1337,7 @@
       <form id="quickOrderForm" onsubmit="submitQuickOrder(event)">
         <div class="form-group" id="ringSizeGroup" style="display: none;">
           <label for="custRingSize" id="ringSizeLabel">مقاس الخاتم *</label>
+          <select id="custRingSelect" class="form-control" style="display: none;" onchange="onRingSelectChange()"></select>
           <input type="text" id="custRingSize" class="form-control" placeholder="اكتب مقاس الخاتم" oninput="clearRingError()" />
           <div class="gov-error" id="custRingError">اكتب مقاس الخاتم الأول.</div>
         </div>
@@ -1414,8 +1415,9 @@
         price: 299,
         oldPrice: 385,
         category: "أطقم",
-        desc: "طقم لاكوست رجالي ستانلس ستيل: أسورة وخاتم، والخاتم متوفر بمقاسات، العرض كله بـ 299 ج.م بدل 385 ج.م. فاضل منه عدد محدود، الحق قبل ما يخلص",
+        desc: "طقم لاكوست رجالي ستانلس ستيل: أسورة وخاتم، والخاتم متوفر بمقاسات 19 و20 و21 و22، العرض كله بـ 299 ج.م بدل 385 ج.م. فاضل منه عدد محدود، الحق قبل ما يخلص",
         ring: true,
+        sizes: ["19", "20", "21", "22"],
         images: [
           "images/9-1.webp",
           "images/9-2.webp",
@@ -1695,10 +1697,27 @@
       document.getElementById('custPayment').value = 'الدفع عند الاستلام';
       const ringGroup = document.getElementById('ringSizeGroup');
       const ringSelect = document.getElementById('custRingSize');
+      const ringDropdown = document.getElementById('custRingSelect');
+      const ringLabel = document.getElementById('ringSizeLabel');
       const hasRing = !!selectedProduct.ring;
       ringGroup.style.display = hasRing ? '' : 'none';
       ringSelect.setAttribute('aria-required', hasRing ? 'true' : 'false');
       ringSelect.value = '';
+      const ringSizes = selectedProduct.sizes || [];
+      if (ringSizes.length) {
+        ringDropdown.innerHTML = '<option value="">اختار المقاس</option>' +
+          ringSizes.map(function (sz) { return '<option value="' + sz + '">' + sz + '</option>'; }).join('') +
+          '<option value="__custom">مقاس تاني (اكتبه)</option>';
+        ringDropdown.style.display = '';
+        ringDropdown.value = '';
+        ringSelect.style.display = 'none';
+        if (ringLabel) ringLabel.setAttribute('for', 'custRingSelect');
+      } else {
+        ringDropdown.style.display = 'none';
+        ringDropdown.innerHTML = '';
+        ringSelect.style.display = '';
+        if (ringLabel) ringLabel.setAttribute('for', 'custRingSize');
+      }
       clearRingError();
       syncUberPayment();
       updateOrderTotal();
@@ -1754,6 +1773,19 @@
       if (ringErr) ringErr.classList.remove('is-visible');
     }
 
+    function onRingSelectChange() {
+      const ringDropdown = document.getElementById('custRingSelect');
+      const ringSelect = document.getElementById('custRingSize');
+      const isCustom = ringDropdown.value === '__custom';
+      ringSelect.style.display = isCustom ? '' : 'none';
+      if (isCustom) {
+        ringSelect.focus();
+      } else {
+        ringSelect.value = '';
+      }
+      clearRingError();
+    }
+
     function submitQuickOrder(e) {
       e.preventDefault();
       if (!selectedProduct) return;
@@ -1792,14 +1824,47 @@
       }
 
       const ringSelectEl = document.getElementById('custRingSize');
+      const ringDropdownEl = document.getElementById('custRingSelect');
       const ringErr = document.getElementById('custRingError');
-      if (selectedProduct.ring && !ringSelectEl.value.trim()) {
-        if (ringErr) ringErr.classList.add('is-visible');
-        document.getElementById('ringSizeGroup').scrollIntoView({ block: 'center', behavior: 'smooth' });
-        return;
+      const ringGroupEl = document.getElementById('ringSizeGroup');
+      const usesDropdown = !!(selectedProduct.ring && ringDropdownEl && ringDropdownEl.options.length > 1);
+      let ringSize = '';
+      if (selectedProduct.ring) {
+        if (usesDropdown) {
+          const picked = ringDropdownEl.value;
+          if (!picked) {
+            if (ringErr) {
+              ringErr.textContent = 'اختار مقاس الخاتم الأول.';
+              ringErr.classList.add('is-visible');
+            }
+            ringGroupEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            return;
+          }
+          if (picked === '__custom') {
+            if (!ringSelectEl.value.trim()) {
+              if (ringErr) {
+                ringErr.textContent = 'اكتب مقاس الخاتم الأول.';
+                ringErr.classList.add('is-visible');
+              }
+              ringSelectEl.focus();
+              return;
+            }
+            ringSize = ringSelectEl.value.trim();
+          } else {
+            ringSize = picked;
+          }
+        } else if (!ringSelectEl.value.trim()) {
+          if (ringErr) {
+            ringErr.textContent = 'اكتب مقاس الخاتم الأول.';
+            ringErr.classList.add('is-visible');
+          }
+          ringGroupEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        } else {
+          ringSize = ringSelectEl.value.trim();
+        }
       }
       if (ringErr) ringErr.classList.remove('is-visible');
-      const ringSize = selectedProduct.ring ? ringSelectEl.value.trim() : '';
 
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
