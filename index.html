@@ -1415,9 +1415,9 @@
         price: 299,
         oldPrice: 385,
         category: "أطقم",
-        desc: "طقم لاكوست رجالي ستانلس ستيل: أسورة وخاتم، والخاتم متوفر بمقاسات 19 و20 و21 و22، العرض كله بـ 299 ج.م بدل 385 ج.م. فاضل منه عدد محدود، الحق قبل ما يخلص",
+        desc: "طقم لاكوست رجالي ستانلس ستيل: أسورة وخاتم، والخاتم متوفر بمقاسات، العرض كله بـ 299 ج.م بدل 385 ج.م. فاضل منه عدد محدود، الحق قبل ما يخلص",
         ring: true,
-        sizes: ["19", "20", "21", "22"],
+        sizes: ["19", "20", "21", "22", "23"],
         images: [
           "images/9-1.webp",
           "images/9-2.webp",
@@ -1706,8 +1706,7 @@
       const ringSizes = selectedProduct.sizes || [];
       if (ringSizes.length) {
         ringDropdown.innerHTML = '<option value="">اختار المقاس</option>' +
-          ringSizes.map(function (sz) { return '<option value="' + sz + '">' + sz + '</option>'; }).join('') +
-          '<option value="__custom">مقاس تاني (اكتبه)</option>';
+          ringSizes.map(function (sz) { return '<option value="' + sz + '">' + sz + '</option>'; }).join('');
         ringDropdown.style.display = '';
         ringDropdown.value = '';
         ringSelect.style.display = 'none';
@@ -1840,19 +1839,7 @@
             ringGroupEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
             return;
           }
-          if (picked === '__custom') {
-            if (!ringSelectEl.value.trim()) {
-              if (ringErr) {
-                ringErr.textContent = 'اكتب مقاس الخاتم الأول.';
-                ringErr.classList.add('is-visible');
-              }
-              ringSelectEl.focus();
-              return;
-            }
-            ringSize = ringSelectEl.value.trim();
-          } else {
-            ringSize = picked;
-          }
+          ringSize = picked;
         } else if (!ringSelectEl.value.trim()) {
           if (ringErr) {
             ringErr.textContent = 'اكتب مقاس الخاتم الأول.';
