@@ -711,6 +711,19 @@
       white-space: nowrap;
     }
 
+    .product-price-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .stock-note {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
     .product-badge.offer {
       left: 12px;
       right: auto;
@@ -1476,6 +1489,7 @@
         id: 2,
         title: "سلسلة البوكيه الترند",
         price: 199,
+        stockNote: "الكمية محدودة",
         category: "سلاسل",
         desc: "سلسلة ذهبية بتعليقة بوكيه ورد بتفاصيل مطلية بالذهبي وفصوص وردية لامعة، تصميم ترند ومناسبة كهدية للكابلز، كله بـ 199 ج.م.",
         images: [
@@ -1571,7 +1585,10 @@
               <span>متاح التوصيل لجميع المحافظات</span>
             </div>
             <div class="product-footer">
-              <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
+              <div class="product-price-box">
+                ${p.stockNote ? `<span class="stock-note">${p.stockNote}</span>` : ''}
+                <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
+              </div>
               <button type="button" class="btn-order" onclick="openOrderModal(${p.id})">اطلب الآن</button>
             </div>
           </div>
