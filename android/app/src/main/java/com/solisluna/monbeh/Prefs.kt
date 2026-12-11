@@ -9,6 +9,10 @@ object Prefs {
     const val MODE_SONG = "song"
     const val MODE_BOTH = "both"
 
+    const val PRAYER_OFF = "off"
+    const val PRAYER_NOTIF = "notif"
+    const val PRAYER_ALARM = "alarm"
+
     private fun p(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     fun voiceName(ctx: Context): String? = p(ctx).getString("voice", null)
@@ -51,5 +55,40 @@ object Prefs {
 
     fun setMediaName(ctx: Context, v: String?) {
         p(ctx).edit().putString("mediaName", v).apply()
+    }
+
+    // ---- notifications master toggle ----
+    fun notifications(ctx: Context): Boolean = p(ctx).getBoolean("notifications", true)
+
+    fun setNotifications(ctx: Context, v: Boolean) {
+        p(ctx).edit().putBoolean("notifications", v).apply()
+    }
+
+    // ---- Quran reading position ----
+    fun quranSurah(ctx: Context): Int = p(ctx).getInt("quranSurah", 0)
+
+    fun quranAyah(ctx: Context): Int = p(ctx).getInt("quranAyah", 0)
+
+    fun setQuranPosition(ctx: Context, surah: Int, ayah: Int) {
+        p(ctx).edit().putInt("quranSurah", surah).putInt("quranAyah", ayah).apply()
+    }
+
+    // ---- prayer location ----
+    fun cityName(ctx: Context): String = p(ctx).getString("city", "القاهرة") ?: "القاهرة"
+
+    fun lat(ctx: Context): Float = p(ctx).getFloat("lat", 30.0444f)
+
+    fun lon(ctx: Context): Float = p(ctx).getFloat("lon", 31.2357f)
+
+    fun setLocation(ctx: Context, name: String, lat: Float, lon: Float) {
+        p(ctx).edit().putString("city", name).putFloat("lat", lat).putFloat("lon", lon).apply()
+    }
+
+    // ---- per-prayer mode: off / notif / alarm ----
+    fun prayerMode(ctx: Context, key: String): String =
+        p(ctx).getString("prayer_$key", PRAYER_OFF) ?: PRAYER_OFF
+
+    fun setPrayerMode(ctx: Context, key: String, mode: String) {
+        p(ctx).edit().putString("prayer_$key", mode).apply()
     }
 }

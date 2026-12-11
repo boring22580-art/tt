@@ -13,4 +13,7 @@
     <string name="voice_title">الصوت</string>
     <string name="rate_title">سرعة الكلام</string>
     <string name="ringing">المنبه بيرن</string>
+    <string name="quran_title">القرآن الكريم</string>
+    <string name="adhkar_title">الأذكار</string>
+    <string name="prayer_title">مواعيد الصلاة</string>
 </resources>

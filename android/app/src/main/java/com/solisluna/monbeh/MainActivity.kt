@@ -89,6 +89,15 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+        findViewById<View>(R.id.btnNavQuran).setOnClickListener {
+            startActivity(Intent(this, QuranActivity::class.java))
+        }
+        findViewById<View>(R.id.btnNavAdhkar).setOnClickListener {
+            startActivity(Intent(this, AdhkarActivity::class.java))
+        }
+        findViewById<View>(R.id.btnNavPrayer).setOnClickListener {
+            startActivity(Intent(this, PrayerActivity::class.java))
+        }
 
         RingService.ensureChannel(this)
         refreshAlarms()

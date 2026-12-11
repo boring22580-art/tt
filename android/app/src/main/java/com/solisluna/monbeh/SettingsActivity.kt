@@ -115,6 +115,11 @@ class SettingsActivity : AppCompatActivity() {
             else tvInfo.text = "مشكلة في تشغيل الأصوات على التليفون."
         }
 
+        findViewById<View>(R.id.btnNotifications).setOnClickListener {
+            Prefs.setNotifications(this, !Prefs.notifications(this))
+            refreshPerms()
+        }
+
         refreshSong()
         setMode(Prefs.mode(this))
         refreshPerms()
@@ -257,6 +262,11 @@ class SettingsActivity : AppCompatActivity() {
         }
         parts.add(if (AlarmScheduler.canScheduleExact(this)) "المنبهات الدقيقة: مسموحة" else "المنبهات الدقيقة: مرفوضة")
         tvPerms.text = parts.joinToString("\n")
+
+        val on = Prefs.notifications(this)
+        val toggle = findViewById<TextView>(R.id.btnNotifications)
+        toggle.text = if (on) "الإشعارات: مفتوحة (دوس تقفلها)" else "الإشعارات: مقفولة (دوس تفتحها)"
+        toggle.setTextColor(Ui.color(this, if (on) R.color.accent else R.color.muted))
     }
 
     private fun take(uri: Uri) {

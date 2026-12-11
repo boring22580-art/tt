@@ -41,6 +41,31 @@
             android:label="@string/settings_title" />
 
         <activity
+            android:name=".QuranActivity"
+            android:exported="false"
+            android:label="@string/quran_title" />
+
+        <activity
+            android:name=".SurahActivity"
+            android:exported="false"
+            android:label="@string/quran_title" />
+
+        <activity
+            android:name=".AdhkarActivity"
+            android:exported="false"
+            android:label="@string/adhkar_title" />
+
+        <activity
+            android:name=".AdhkarSessionActivity"
+            android:exported="false"
+            android:label="@string/adhkar_title" />
+
+        <activity
+            android:name=".PrayerActivity"
+            android:exported="false"
+            android:label="@string/prayer_title" />
+
+        <activity
             android:name=".RingActivity"
             android:exported="false"
             android:excludeFromRecents="true"
@@ -55,6 +80,10 @@
 
         <receiver
             android:name=".AlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".PrayerReceiver"
             android:exported="false" />
 
         <receiver
