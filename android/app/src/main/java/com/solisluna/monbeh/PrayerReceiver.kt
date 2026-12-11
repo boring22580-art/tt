@@ -20,7 +20,7 @@ class PrayerReceiver : BroadcastReceiver() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
                 if (nm.getNotificationChannel(CHANNEL_PRAYER) == null) {
-                    val ch = NotificationChannel(CHANNEL_PRAYER, "تنبيه الصلاة", NotificationManager.IMPORTANCE_HIGH)
+                    val ch = NotificationChannel(CHANNEL_PRAYER, "احتياجاتي — تنبيه الصلاة", NotificationManager.IMPORTANCE_HIGH)
                     ch.description = "تنبيه بمواعيد الصلاة"
                     nm.createNotificationChannel(ch)
                 }

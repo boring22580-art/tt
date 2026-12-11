@@ -44,7 +44,7 @@ class RingService : Service(), TextToSpeech.OnInitListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
                 if (nm.getNotificationChannel(CHANNEL_ID) == null) {
-                    val ch = NotificationChannel(CHANNEL_ID, "رنين المنبه", NotificationManager.IMPORTANCE_HIGH)
+                    val ch = NotificationChannel(CHANNEL_ID, "احتياجاتي — رنين المنبه", NotificationManager.IMPORTANCE_HIGH)
                     ch.description = "شاشة الرنين وتكرار الرسالة"
                     ch.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                     ch.setSound(null, null)
@@ -70,7 +70,7 @@ class RingService : Service(), TextToSpeech.OnInitListener {
             )
             return NotificationCompat.Builder(ctx, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_bell)
-                .setContentTitle("المنبه بيرن")
+                .setContentTitle("احتياجاتي — المنبه بيرن")
                 .setContentText(message)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)

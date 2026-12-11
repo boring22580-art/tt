@@ -109,6 +109,7 @@ class SettingsActivity : AppCompatActivity() {
         })
 
         addMediaRow()
+        addAboutCard()
 
         tts = TextToSpeech(this) { status ->
             if (status == TextToSpeech.SUCCESS) loadVoices()
@@ -277,4 +278,30 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun fmtRate(r: Float): String = String.format(Locale.US, "%.2f", r)
+
+    private fun addAboutCard() {
+        val content = findViewById<LinearLayout>(R.id.content)
+        val card = Ui.card(this)
+        val nameView = Ui.text(this, getString(R.string.app_name), 22f, Ui.color(this, R.color.accent), true)
+        try {
+            nameView.typeface = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.aref_ruqaa_bold)
+        } catch (e: Exception) {
+        }
+        card.addView(nameView)
+        val version = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            ""
+        }
+        card.addView(Ui.text(this, "الإصدار " + version, 13f, Ui.color(this, R.color.muted)))
+        card.addView(
+            Ui.text(
+                this,
+                "منبه بأمر بالعربي، مصحف، أذكار، ومواعيد صلاة. كل حاجة محفوظة على التليفون.",
+                13f,
+                Ui.color(this, R.color.text)
+            )
+        )
+        content.addView(card)
+    }
 }
