@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">المنبه</string>
+    <string name="app_name">احتياجاتك</string>
     <string name="history">السجل</string>
     <string name="settings">الإعدادات</string>
     <string name="send">إرسال</string>
