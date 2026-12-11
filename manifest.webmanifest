@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "SOLIS & LUNA | سوليس ولونا",
+  "short_name": "SOLIS & LUNA",
+  "description": "أساور وسلاسل وأطقم كابلز بتصميمات مميزة وتغليف أنيق من SOLIS & LUNA، توصيل لجميع المحافظات والدفع عند الاستلام أو فودافون كاش وإنستا باي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0e",
+  "theme_color": "#0b0b0e",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

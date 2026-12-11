@@ -20,6 +20,16 @@
   <meta name="twitter:description" content="أساور وسلاسل وأطقم كابلز بتصميمات مميزة وتغليف أنيق من SOLIS &amp; LUNA، توصيل لجميع المحافظات والدفع عند الاستلام أو فودافون كاش وإنستا باي." />
   <meta name="twitter:image" content="https://tt-peach-zeta.vercel.app/og.jpg?v=2" />
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="application-name" content="SOLIS &amp; LUNA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="SOLIS &amp; LUNA" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1548,6 +1558,8 @@
     function setTheme(themeName) {
       document.body.setAttribute('data-theme', themeName);
       localStorage.setItem('solis_luna_theme', themeName);
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', themeName === 'light' ? '#ffffff' : '#0b0b0e');
       document.querySelectorAll('[data-theme-choice]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === themeName);
       });
@@ -1987,6 +1999,13 @@
     window.addEventListener('scroll', updateFloatingWa, { passive: true });
     window.addEventListener('resize', updateFloatingWa);
     updateFloatingWa();
+
+    // Installable app: register the service worker so Chrome offers "add to home screen"
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
