@@ -39,8 +39,8 @@ class PrayerReceiver : BroadcastReceiver() {
                 )
                 val n = NotificationCompat.Builder(ctx, CHANNEL_PRAYER)
                     .setSmallIcon(R.drawable.ic_stat_bell)
-                    .setContentTitle("صلاة " + prayer)
-                    .setContentText("حان وقت صلاة " + prayer)
+                    .setContentTitle("حان الآن موعد أذان " + prayer)
+                    .setContentText("حان الآن موعد أذان " + prayer)
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setAutoCancel(true)
                     .setContentIntent(open)
@@ -55,7 +55,7 @@ class PrayerReceiver : BroadcastReceiver() {
         val prayer = intent.getStringExtra(PrayerScheduler.EXTRA_PRAYER) ?: return
         val mode = intent.getStringExtra(PrayerScheduler.EXTRA_MODE) ?: Prefs.prayerMode(context, prayer)
         if (mode == Prefs.PRAYER_ALARM) {
-            val message = "حان وقت صلاة " + prayer
+            val message = "حان الآن موعد أذان " + prayer
             try {
                 ContextCompat.startForegroundService(context, RingService.startIntent(context, message, null, null))
             } catch (e: Exception) {

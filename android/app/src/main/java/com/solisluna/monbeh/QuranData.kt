@@ -6,7 +6,7 @@ import java.util.Locale
 
 object QuranData {
 
-    data class Surah(val n: Int, val name: String, val count: Int, val place: String)
+    data class Surah(val n: Int, val name: String, val count: Int, val place: String, val page: Int)
 
     private var cached: List<Surah>? = null
 
@@ -23,7 +23,8 @@ object QuranData {
                         o.getInt("n"),
                         o.getString("name"),
                         o.getInt("count"),
-                        o.optString("place", "")
+                        o.optString("place", ""),
+                        o.optInt("page", 1)
                     )
                 )
             }

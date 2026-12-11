@@ -16,4 +16,12 @@
     <string name="quran_title">القرآن الكريم</string>
     <string name="adhkar_title">الأذكار</string>
     <string name="prayer_title">مواعيد الصلاة</string>
+    <string name="nav_alarm">المنبه</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_adhkar">الأذكار</string>
+    <string name="nav_prayer">الصلاة</string>
+    <string name="surah_index">السور</string>
+    <string name="prev_page">الصفحة السابقة</string>
+    <string name="next_page">الصفحة التالية</string>
+    <string name="mark_here">وقفت هنا</string>
 </resources>

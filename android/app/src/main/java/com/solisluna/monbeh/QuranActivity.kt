@@ -21,6 +21,7 @@ class QuranActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_page)
         findViewById<View>(R.id.root).layoutDirection = View.LAYOUT_DIRECTION_RTL
+        NavBar.bind(this, NavBar.QURAN)
         findViewById<TextView>(R.id.pageTitle).text = "القرآن الكريم"
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         content = findViewById(R.id.pageContent)
@@ -39,41 +40,47 @@ class QuranActivity : AppCompatActivity() {
         content.addView(
             Ui.text(
                 this,
-                "١١٤ سورة · " + ArabicDigits.of(total) + " آية · النص محفوظ على التليفون",
-                13f,
+                "١١٤ سورة · " + ArabicDigits.of(total) + " آية · " +
+                    ArabicDigits.of(QuranPages.TOTAL) + " صفحة مصحف · النص على التليفون",
+                12f,
                 Ui.color(this, R.color.muted)
             )
         )
 
-        val savedSurah = Prefs.quranSurah(this)
-        val savedAyah = Prefs.quranAyah(this)
-        if (savedSurah > 0) {
-            val name = QuranData.surah(this, savedSurah)?.name ?: ("سورة " + ArabicDigits.of(savedSurah))
+        val savedPage = Prefs.quranPage(this)
+        if (savedPage > 0) {
+            val name = QuranData.surah(this, Prefs.quranSurah(this))?.name ?: ""
             val card = Ui.card(this)
             card.addView(Ui.text(this, "وقفتك", 13f, Ui.color(this, R.color.muted)))
             card.addView(
                 Ui.text(
                     this,
-                    name + " · آية " + ArabicDigits.of(savedAyah),
+                    name + " · صفحة " + ArabicDigits.of(savedPage),
                     17f,
                     Ui.color(this, R.color.accent),
                     true
                 )
             )
             val row = Ui.row(this)
-            row.addView(Ui.chip(this, "كمّل القراءة", Ui.color(this, R.color.text)) {
-                openSurah(savedSurah, savedAyah)
-            })
+            row.addView(Ui.chip(this, "كمّل القراءة", Ui.color(this, R.color.text)) { openPage(savedPage) })
             card.addView(row)
             content.addView(card)
         }
+
+        val open = Ui.card(this)
+        open.addView(Ui.text(this, "اقرأ بالمصحف", 16f, Ui.color(this, R.color.accent), true))
+        open.addView(Ui.text(this, "صفحات مصحف بخط عثماني وأرقام الآيات.", 12f, Ui.color(this, R.color.muted)))
+        val openRow = Ui.row(this)
+        openRow.addView(Ui.chip(this, "افتح المصحف", Ui.color(this, R.color.text)) { openPage(if (savedPage > 0) savedPage else 1) })
+        open.addView(openRow)
+        content.addView(open)
 
         val remCard = Ui.card(this)
         remCard.addView(Ui.text(this, "فكرني أكمل القراءة", 16f, Ui.color(this, R.color.accent), true))
         remCard.addView(
             Ui.text(
                 this,
-                "اكتب الوقت، مثال: بكرة ٧ الصبح، أو بعد ساعتين، أو يوم الجمعة ٩ مساء",
+                "اكتب الوقت، مثال: بكرة ٧ الصبح، أو بعد ساعتين، أو الجمعة ٩ بالليل",
                 12f,
                 Ui.color(this, R.color.muted)
             )
@@ -114,27 +121,33 @@ class QuranActivity : AppCompatActivity() {
             name.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             item.addView(name)
 
-            item.addView(Ui.text(this, ArabicDigits.of(su.count) + " آية", 12f, Ui.color(this, R.color.muted)))
-
+            item.addView(
+                Ui.text(
+                    this,
+                    ArabicDigits.of(su.count) + " آية · ص " + ArabicDigits.of(su.page),
+                    11f,
+                    Ui.color(this, R.color.muted)
+                )
+            )
             item.isClickable = true
-            item.setOnClickListener { openSurah(su.n, 0) }
+            item.setOnClickListener { openPage(su.page) }
             content.addView(item)
         }
     }
 
-    private fun openSurah(surah: Int, ayah: Int) {
-        val i = Intent(this, SurahActivity::class.java)
-        i.putExtra("surah", surah)
-        i.putExtra("ayah", ayah)
+    private fun openPage(page: Int) {
+        val i = Intent(this, MushafActivity::class.java)
+        i.putExtra("page", page)
         startActivity(i)
+        finish()
     }
 
     private fun readingText(): String {
         val s = Prefs.quranSurah(this)
-        val a = Prefs.quranAyah(this)
-        return if (s > 0) {
+        val p = Prefs.quranPage(this)
+        return if (s > 0 && p > 0) {
             val name = QuranData.surah(this, s)?.name ?: ("سورة " + ArabicDigits.of(s))
-            "كمّل قراءتك من $name آية " + ArabicDigits.of(a)
+            "كمّل قراءتك من $name — صفحة " + ArabicDigits.of(p)
         } else {
             "كمّل قراءتك من القرآن"
         }
@@ -146,6 +159,10 @@ class QuranActivity : AppCompatActivity() {
             return
         }
         val parsed = CommandParser.parse(text)
+        if (!parsed.timeFound) {
+            Toast.makeText(this, "مش لاقي وقت واضح، اكتب مثلًا: بكرة ٧ الصبح", Toast.LENGTH_LONG).show()
+            return
+        }
         confirm(parsed.triggerAt, readingText())
     }
 
@@ -156,11 +173,8 @@ class QuranActivity : AppCompatActivity() {
             .setPositiveButton("تمام") { _, _ ->
                 val item = AlarmStore.add(this, at, message, "تذكير قراءة", null, null)
                 AlarmScheduler.schedule(this, item)
-                Toast.makeText(
-                    this,
-                    "تم. هفكرك " + TimeFmt.describe(at),
-                    Toast.LENGTH_LONG
-                ).show()
+                Prefs.setLastAlarmId(this, item.id)
+                Toast.makeText(this, "تم. هفكرك " + TimeFmt.describe(at), Toast.LENGTH_LONG).show()
             }
             .setNeutralButton("عدّل الوقت") { _, _ ->
                 val cal = Calendar.getInstance()

@@ -30,20 +30,20 @@ class MainActivity : AppCompatActivity() {
     private lateinit var input: EditText
     private lateinit var alarmsBox: LinearLayout
 
-    private class Pending(
+    private class Draft(
         var triggerAt: Long,
         var message: String,
         var raw: String,
         var songUri: String?,
         var mediaUri: String?,
+        var replaceLast: Boolean,
         val whenView: TextView,
-        val songView: TextView,
-        val mediaView: TextView,
+        val noteView: TextView,
         val card: LinearLayout
     )
 
-    private var songTarget: Pending? = null
-    private var mediaTarget: Pending? = null
+    private var songTarget: Draft? = null
+    private var mediaTarget: Draft? = null
 
     private val pickSong = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         val t = songTarget
@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         if (uri != null && t != null) {
             takePermission(uri)
             t.songUri = uri.toString()
-            t.songView.text = "الأغنية: " + MediaHelper.displayName(this, uri)
+            t.noteView.text = "الأغنية: " + MediaHelper.displayName(this, uri)
         }
     }
 
@@ -61,7 +61,7 @@ class MainActivity : AppCompatActivity() {
         if (uri != null && t != null) {
             takePermission(uri)
             t.mediaUri = uri.toString()
-            t.mediaView.text = "شاشة الرنين: " + MediaHelper.displayName(this, uri)
+            t.noteView.text = "شاشة الرنين: " + MediaHelper.displayName(this, uri)
         }
     }
 
@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         findViewById<View>(R.id.root).layoutDirection = View.LAYOUT_DIRECTION_RTL
+        NavBar.bind(this, NavBar.ALARM)
 
         chat = findViewById(R.id.chatContainer)
         scroll = findViewById(R.id.chatScroll)
@@ -89,22 +90,14 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-        findViewById<View>(R.id.btnNavQuran).setOnClickListener {
-            startActivity(Intent(this, QuranActivity::class.java))
-        }
-        findViewById<View>(R.id.btnNavAdhkar).setOnClickListener {
-            startActivity(Intent(this, AdhkarActivity::class.java))
-        }
-        findViewById<View>(R.id.btnNavPrayer).setOnClickListener {
-            startActivity(Intent(this, PrayerActivity::class.java))
-        }
 
         RingService.ensureChannel(this)
         refreshAlarms()
 
         if (savedInstanceState == null) {
-            addBubble("اكتب أمرك زي: «صحيني بكرا الساعة ١٠ عشان عندي مذاكرة» أو «صحيني بعد ساعتين» أو «صحيني يوم الجمعة ٧ الصبح».", false)
-            addBubble("هقرا الرسالة بصوت عالي وأكررها لحد ما تقفل المنبه.", false)
+            addBubble("اكتب أمرك بالعربي: «صحيني بكرا الساعة ١٠ عشان مذاكرة» أو «نبهني بعد ساعتين» أو «فكرني يوم الجمعة ٧ الصبح».", false)
+            addBubble("لو عايز تغيّر الوقت قول «لأ خليها ٨» وأنا ألغي القديم وأحط الجديد.", false)
+            addBubble("ولو عايز تلغي: اكتب «الغي المنبه».", false)
         }
 
         Handler(Looper.getMainLooper()).postDelayed({ askPermissions() }, 700)
@@ -120,49 +113,118 @@ class MainActivity : AppCompatActivity() {
         if (text.isEmpty()) return
         input.setText("")
         addBubble(text, true)
-        showParsed(CommandParser.parse(text), text)
+
+        val parsed = CommandParser.parse(text)
+        val correcting = CommandParser.isCorrection(text)
+        val cancelIntent = CommandParser.isCancelIntent(text)
+
+        if (cancelIntent && !parsed.timeFound) {
+            cancelLastAlarm()
+            return
+        }
+        if (!parsed.timeFound) {
+            askForTime(parsed.message, text, correcting)
+            return
+        }
+        showDraft(parsed, text, correcting)
     }
 
-    private fun showParsed(parsed: CommandParser.Parsed, raw: String) {
+    private fun cancelLastAlarm() {
+        val id = Prefs.lastAlarmId(this)
+        val item = if (id > 0) AlarmStore.find(this, id) else null
+        val target = item ?: AlarmStore.pending(this).maxByOrNull { it.created }
+        if (target == null) {
+            addBubble("مفيش منبه متسجل عشان ألغيه.", false)
+            return
+        }
+        AlarmScheduler.cancel(this, target.id)
+        AlarmStore.setStatus(this, target.id, AlarmItem.STATUS_CANCELED)
+        if (Prefs.lastAlarmId(this) == target.id) Prefs.setLastAlarmId(this, -1)
+        addBubble("لغيت المنبه اللي كان على " + TimeFmt.describe(target.triggerAt) + ".", false)
+        refreshAlarms()
+    }
+
+    private fun cancelSpecific(item: AlarmItem) {
+        AlarmScheduler.cancel(this, item.id)
+        AlarmStore.setStatus(this, item.id, AlarmItem.STATUS_CANCELED)
+        if (Prefs.lastAlarmId(this) == item.id) Prefs.setLastAlarmId(this, -1)
+        addBubble("لغيت المنبه اللي كان على " + TimeFmt.describe(item.triggerAt) + ".", false)
+        refreshAlarms()
+    }
+
+    private fun askForTime(message: String, raw: String, replaceLast: Boolean) {
+        addBubble("مش لاقي وقت واضح في كلامك، فمش هحفظ حاجة. اختار الوقت بنفسك:", false)
+        val cal = Calendar.getInstance()
+        cal.add(Calendar.HOUR_OF_DAY, 1)
+        TimePickerDialog(
+            this,
+            { _, h, m ->
+                val c = Calendar.getInstance()
+                c.set(Calendar.HOUR_OF_DAY, h)
+                c.set(Calendar.MINUTE, m)
+                c.set(Calendar.SECOND, 0)
+                c.set(Calendar.MILLISECOND, 0)
+                if (c.timeInMillis <= System.currentTimeMillis()) c.add(Calendar.DAY_OF_YEAR, 1)
+                val p = CommandParser.Parsed(c.timeInMillis, message, true, false, 0, m)
+                showDraft(p, raw, replaceLast)
+            },
+            cal.get(Calendar.HOUR_OF_DAY),
+            cal.get(Calendar.MINUTE),
+            false
+        ).show()
+    }
+
+    private fun showDraft(parsed: CommandParser.Parsed, raw: String, replaceLast: Boolean) {
         val card = Ui.card(this)
 
-        val whenView = Ui.text(
-            this,
-            "هصحيك " + TimeFmt.describe(parsed.triggerAt),
-            17f,
-            Ui.color(this, R.color.text),
-            true
-        )
+        val whenView = Ui.text(this, "هصحيك " + TimeFmt.describe(parsed.triggerAt), 18f, Ui.color(this, R.color.text), true)
         card.addView(whenView)
 
-        val relView = Ui.text(this, TimeFmt.relative(parsed.triggerAt), 13f, Ui.color(this, R.color.muted))
-        card.addView(relView)
+        val noteView = Ui.text(this, TimeFmt.relative(parsed.triggerAt), 13f, Ui.color(this, R.color.muted))
+        card.addView(noteView)
 
-        if (!parsed.timeFound) {
+        card.addView(Ui.text(this, "هقولك: " + parsed.message, 15f, Ui.color(this, R.color.text)))
+
+        val state = Draft(parsed.triggerAt, parsed.message, raw, null, null, replaceLast, whenView, noteView, card)
+
+        if (parsed.ambiguous) {
             card.addView(
                 Ui.text(
                     this,
-                    "مش لاقي وقت في كلامك، حطيت ٨ الصبح بكرة. عدّله من «الوقت».",
+                    "الساعة دي صبح ولا بالليل؟ اختار عشان مفيش منبه غلط:",
+                    14f,
+                    Ui.color(this, R.color.accent)
+                )
+            )
+            val rowAm = Ui.row(this)
+            rowAm.addView(Ui.chip(this, "الصبح", Ui.color(this, R.color.text)) {
+                state.triggerAt = CommandParser.resolveWithPeriod(parsed, false)
+                state.whenView.text = "هصحيك " + TimeFmt.describe(state.triggerAt)
+                state.noteView.text = TimeFmt.relative(state.triggerAt) + " (الصبح)"
+            })
+            rowAm.addView(Ui.chip(this, "بعد الضهر / بالليل", Ui.color(this, R.color.text)) {
+                state.triggerAt = CommandParser.resolveWithPeriod(parsed, true)
+                state.whenView.text = "هصحيك " + TimeFmt.describe(state.triggerAt)
+                state.noteView.text = TimeFmt.relative(state.triggerAt) + " (مساءً)"
+            })
+            card.addView(rowAm)
+        }
+
+        if (replaceLast && Prefs.lastAlarmId(this) > 0) {
+            card.addView(
+                Ui.text(
+                    this,
+                    "هعدّل المنبه الأخير: هشيل القديم وأحط ده.",
                     13f,
                     Ui.color(this, R.color.accent)
                 )
             )
         }
 
-        card.addView(Ui.text(this, "هقولك: " + parsed.message, 15f, Ui.color(this, R.color.text)))
-
-        val songView = Ui.text(this, "الأغنية: حسب الإعدادات", 13f, Ui.color(this, R.color.muted))
-        card.addView(songView)
-        val mediaView = Ui.text(this, "شاشة الرنين: حسب الإعدادات", 13f, Ui.color(this, R.color.muted))
-        card.addView(mediaView)
-
-        val state = Pending(parsed.triggerAt, parsed.message, raw, null, null, whenView, songView, mediaView, card)
-
         val row = Ui.row(this)
-        val confirm = Ui.chip(this, "ثبّت المنبه", Ui.color(this, R.color.accent)) { confirmAlarm(state) }
+        val confirm = Ui.chip(this, "ثبّت المنبه", Ui.color(this, R.color.accent)) { confirmDraft(state) }
         confirm.setTypeface(confirm.typeface, Typeface.BOLD)
-        val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        confirm.layoutParams = lp
+        confirm.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         row.addView(confirm)
         row.addView(Ui.chip(this, "الوقت", Ui.color(this, R.color.text)) { pickTime(state) })
         row.addView(Ui.chip(this, "التاريخ", Ui.color(this, R.color.text)) { pickDate(state) })
@@ -173,7 +235,7 @@ class MainActivity : AppCompatActivity() {
             songTarget = state
             pickSong.launch(arrayOf("audio/*"))
         })
-        row2.addView(Ui.chip(this, "صورة/فيديو", Ui.color(this, R.color.text)) {
+        row2.addView(Ui.chip(this, "صورة أو فيديو", Ui.color(this, R.color.text)) {
             mediaTarget = state
             pickMedia.launch(arrayOf("image/*", "video/*"))
         })
@@ -183,23 +245,42 @@ class MainActivity : AppCompatActivity() {
         scrollDown()
     }
 
-    private fun confirmAlarm(state: Pending) {
+    private fun confirmDraft(state: Draft) {
         if (state.triggerAt <= System.currentTimeMillis() + 5000L) {
             addBubble("الوقت ده عدّى، اختار وقت جديد الأول.", false)
             pickTime(state)
             return
         }
+        var replaced: AlarmItem? = null
+        if (state.replaceLast) {
+            val id = Prefs.lastAlarmId(this)
+            val old = if (id > 0) AlarmStore.find(this, id) else null
+            if (old != null && old.status == AlarmItem.STATUS_PENDING) {
+                AlarmScheduler.cancel(this, old.id)
+                AlarmStore.setStatus(this, old.id, AlarmItem.STATUS_CANCELED)
+                replaced = old
+            }
+        }
         val item = AlarmStore.add(this, state.triggerAt, state.message, state.raw, state.songUri, state.mediaUri)
         AlarmScheduler.schedule(this, item)
+        Prefs.setLastAlarmId(this, item.id)
         state.card.alpha = 0.55f
-        addBubble("تم. هصحيك " + TimeFmt.describe(item.triggerAt) + "\n" + TimeFmt.relative(item.triggerAt), false)
+
+        val sb = StringBuilder()
+        if (replaced != null) {
+            sb.append("لغيت اللي كان على ").append(TimeFmt.describe(replaced.triggerAt)).append("، ")
+        }
+        sb.append("وحطيت منبه جديد على ").append(TimeFmt.describe(item.triggerAt))
+        sb.append("\n").append(TimeFmt.relative(item.triggerAt))
+        addBubble(sb.toString(), false)
+
         refreshAlarms()
         if (!AlarmScheduler.canScheduleExact(this)) {
             addBubble("محتاج إذن «المنبهات الدقيقة» من الإعدادات عشان المنبه يرن في الميعاد بالظبط.", false)
         }
     }
 
-    private fun pickTime(state: Pending) {
+    private fun pickTime(state: Draft) {
         val cal = Calendar.getInstance()
         cal.timeInMillis = state.triggerAt
         TimePickerDialog(
@@ -214,6 +295,7 @@ class MainActivity : AppCompatActivity() {
                 if (c.timeInMillis <= System.currentTimeMillis()) c.add(Calendar.DAY_OF_YEAR, 1)
                 state.triggerAt = c.timeInMillis
                 state.whenView.text = "هصحيك " + TimeFmt.describe(state.triggerAt)
+                state.noteView.text = TimeFmt.relative(state.triggerAt)
             },
             cal.get(Calendar.HOUR_OF_DAY),
             cal.get(Calendar.MINUTE),
@@ -221,7 +303,7 @@ class MainActivity : AppCompatActivity() {
         ).show()
     }
 
-    private fun pickDate(state: Pending) {
+    private fun pickDate(state: Draft) {
         val cal = Calendar.getInstance()
         cal.timeInMillis = state.triggerAt
         DatePickerDialog(
@@ -235,6 +317,7 @@ class MainActivity : AppCompatActivity() {
                 if (c.timeInMillis <= System.currentTimeMillis()) c.add(Calendar.DAY_OF_YEAR, 1)
                 state.triggerAt = c.timeInMillis
                 state.whenView.text = "هصحيك " + TimeFmt.describe(state.triggerAt)
+                state.noteView.text = TimeFmt.relative(state.triggerAt)
             },
             cal.get(Calendar.YEAR),
             cal.get(Calendar.MONTH),
@@ -247,7 +330,7 @@ class MainActivity : AppCompatActivity() {
         val now = System.currentTimeMillis()
         val list = AlarmStore.pending(this).filter { it.triggerAt > now - 60000L }
         if (list.isEmpty()) return
-        alarmsBox.addView(Ui.text(this, "منبهاتك الجاية", 13f, Ui.color(this, R.color.muted)))
+        alarmsBox.addView(Ui.text(this, "منبهاتك الجاية", 14f, Ui.color(this, R.color.muted)))
         for (a in list) {
             val c = Ui.card(this)
             c.addView(
@@ -261,11 +344,7 @@ class MainActivity : AppCompatActivity() {
             )
             c.addView(Ui.text(this, a.message, 14f, Ui.color(this, R.color.text)))
             val r = Ui.row(this)
-            r.addView(Ui.chip(this, "حذف", Ui.color(this, R.color.muted)) {
-                AlarmScheduler.cancel(this, a.id)
-                AlarmStore.setStatus(this, a.id, AlarmItem.STATUS_CANCELED)
-                refreshAlarms()
-            })
+            r.addView(Ui.chip(this, "إلغاء المنبه", Ui.color(this, R.color.text)) { cancelSpecific(a) })
             c.addView(r)
             alarmsBox.addView(c)
         }

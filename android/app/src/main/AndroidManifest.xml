@@ -46,7 +46,7 @@
             android:label="@string/quran_title" />
 
         <activity
-            android:name=".SurahActivity"
+            android:name=".MushafActivity"
             android:exported="false"
             android:label="@string/quran_title" />
 

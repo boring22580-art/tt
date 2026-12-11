@@ -50,6 +50,7 @@ class PrayerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_page)
         findViewById<View>(R.id.root).layoutDirection = View.LAYOUT_DIRECTION_RTL
+        NavBar.bind(this, NavBar.PRAYER)
         findViewById<TextView>(R.id.pageTitle).text = "مواعيد الصلاة"
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         content = findViewById(R.id.pageContent)

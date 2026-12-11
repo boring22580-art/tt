@@ -91,4 +91,22 @@ object Prefs {
     fun setPrayerMode(ctx: Context, key: String, mode: String) {
         p(ctx).edit().putString("prayer_$key", mode).apply()
     }
+
+    fun quranPage(ctx: Context): Int = p(ctx).getInt("quranPage", 0)
+
+    fun setQuranPage(ctx: Context, page: Int) {
+        p(ctx).edit().putInt("quranPage", page).apply()
+    }
+
+    fun lastAlarmId(ctx: Context): Int = p(ctx).getInt("lastAlarmId", -1)
+
+    fun setLastAlarmId(ctx: Context, id: Int) {
+        p(ctx).edit().putInt("lastAlarmId", id).apply()
+    }
+
+    fun adhkarMinutes(ctx: Context): Int = p(ctx).getInt("adhkarMinutes", 0)
+
+    fun setAdhkarMinutes(ctx: Context, minutes: Int) {
+        p(ctx).edit().putInt("adhkarMinutes", minutes).apply()
+    }
 }
