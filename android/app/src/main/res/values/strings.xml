@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">المنبه</string>
+    <string name="history">السجل</string>
+    <string name="settings">الإعدادات</string>
+    <string name="send">إرسال</string>
+    <string name="input_hint">اكتب أمرك… صحيني بكرا ١٠ عشان مذاكرة</string>
+    <string name="stop">إيقاف</string>
+    <string name="history_title">سجل الأوامر</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="back">رجوع</string>
+    <string name="test_voice">جرّب الصوت</string>
+    <string name="voice_title">الصوت</string>
+    <string name="rate_title">سرعة الكلام</string>
+    <string name="ringing">المنبه بيرن</string>
+</resources>

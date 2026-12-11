@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="surface">#FF0A0A0A</color>
+    <color name="card">#FF101010</color>
+    <color name="stroke">#FF232323</color>
+    <color name="accent">#FFC9A227</color>
+    <color name="accent_dim">#FF8A7326</color>
+    <color name="text">#FFEDEDED</color>
+    <color name="muted">#FF8A8A8A</color>
+    <color name="bubble_me">#FF1B1B1B</color>
+    <color name="stop">#FF8E2A2A</color>
+    <color name="ic_launcher_background">#FF000000</color>
+</resources>
