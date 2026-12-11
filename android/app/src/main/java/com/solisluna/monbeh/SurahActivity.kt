@@ -58,7 +58,7 @@ class SurahActivity : AppCompatActivity() {
             tv.setTextColor(Ui.color(this, R.color.text))
             tv.gravity = Gravity.RIGHT
             tv.textDirection = View.TEXT_DIRECTION_RTL
-            tv.lineSpacingExtra = Ui.dp(this, 12).toFloat()
+            tv.setLineSpacing(Ui.dp(this, 12).toFloat(), 1f)
             tv.setPadding(Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12))
             val lp = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,

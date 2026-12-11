@@ -28,7 +28,7 @@ object Ui {
         tv.setBackgroundResource(if (mine) R.drawable.bg_bubble_me else R.drawable.bg_bubble_app)
         val p = dp(ctx, 14)
         tv.setPadding(p, dp(ctx, 11), p, dp(ctx, 11))
-        tv.lineSpacingExtra = dp(ctx, 4).toFloat()
+        tv.setLineSpacing(dp(ctx, 4).toFloat(), 1f)
         val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         lp.topMargin = dp(ctx, 8)
         lp.gravity = if (mine) Gravity.START else Gravity.END
