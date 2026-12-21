@@ -764,6 +764,10 @@
       unicode-bidi: isolate;
     }
 
+    .offer-countdown-label {
+      display: block;
+    }
+
     .btn-order {
       background: var(--accent-primary);
       color: #fff;
@@ -1681,7 +1685,7 @@
               <div class="product-price-box">
                 ${p.stockNote ? `<span class="stock-note">${p.stockNote}</span>` : ''}
                 <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice && offerLive(p) ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
-                ${p.offerEndsAt && offerLive(p) ? `<span class="offer-countdown" data-offer-end="${p.offerEndsAt}">ينتهي الخصم بعد <span class="offer-countdown-value">${formatOfferRemaining(Date.parse(p.offerEndsAt) - Date.now())}</span></span>` : ''}
+                ${p.offerEndsAt && offerLive(p) ? `<span class="offer-countdown" data-offer-end="${p.offerEndsAt}"><span class="offer-countdown-label">ينتهي الخصم بعد</span> <span class="offer-countdown-value">${formatOfferRemaining(Date.parse(p.offerEndsAt) - Date.now())}</span></span>` : ''}
               </div>
               <button type="button" class="btn-order" onclick="openOrderModal(${p.id})">اطلب الآن</button>
             </div>
