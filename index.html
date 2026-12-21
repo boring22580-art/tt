@@ -749,6 +749,21 @@
       font-weight: 800;
     }
 
+    /* Limited-time offer countdown: sits under the price, quieter than it */
+    .offer-countdown {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--accent-gold);
+      opacity: 0.85;
+    }
+
+    .offer-countdown .offer-countdown-value {
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+
     .btn-order {
       background: var(--accent-primary);
       color: #fff;
@@ -1434,6 +1449,7 @@
         title: "هدية رأس السنة 🎁",
         price: 500,
         oldPrice: 1100,
+        offerEndsAt: "2027-01-01T00:00:00+02:00",
         stockNote: "الكمية محدودة",
         category: "أطقم",
         desc: "طقم لازوردي - ساعة كاسيو حريمي، وبوكس ورد 🌹",
@@ -1577,6 +1593,59 @@
       });
     }
 
+    // Limited-time offers: a product may carry offerEndsAt. The countdown, the
+    // old price and the discount badge disappear together the moment it passes.
+    function offerLive(p) {
+      if (!p.offerEndsAt) return true;
+      const end = Date.parse(p.offerEndsAt);
+      return isFinite(end) && Date.now() < end;
+    }
+
+    function formatOfferRemaining(msLeft) {
+      const totalMinutes = Math.max(0, Math.ceil(msLeft / 60000));
+      const days = Math.floor(totalMinutes / 1440);
+      const hours = Math.floor((totalMinutes % 1440) / 60);
+      const minutes = totalMinutes % 60;
+      const parts = [];
+      if (days > 0) parts.push(days + ' يوم');
+      if (hours > 0) parts.push(hours + ' ساعة');
+      if (minutes > 0 || parts.length === 0) parts.push(minutes + ' دقيقة');
+      return parts.join(' و');
+    }
+
+    function updateOfferCountdowns() {
+      const nodes = Array.prototype.slice.call(document.querySelectorAll('.offer-countdown[data-offer-end]'));
+      if (!nodes.length) return;
+      const now = Date.now();
+      let expiredEnd = null;
+      nodes.forEach(function (el) {
+        const raw = el.getAttribute('data-offer-end');
+        const end = Date.parse(raw);
+        const left = end - now;
+        if (!isFinite(end) || left <= 0) { expiredEnd = raw; return; }
+        const valueEl = el.querySelector('.offer-countdown-value');
+        if (valueEl) valueEl.textContent = formatOfferRemaining(left);
+      });
+      if (expiredEnd !== null) expireOffer(expiredEnd);
+    }
+
+    // Offer over: remove the countdown, the old price and the discount badge; the price stays.
+    function expireOffer(endsAt) {
+      PRODUCTS.forEach(function (p) {
+        if (p.offerEndsAt === endsAt) { p.oldPrice = null; p.offerEndsAt = null; }
+      });
+      Array.prototype.slice.call(document.querySelectorAll('.product-card')).forEach(function (card) {
+        const cd = card.querySelector('.offer-countdown[data-offer-end="' + endsAt + '"]');
+        if (!cd) return;
+        cd.remove();
+        const badge = card.querySelector('.product-badge.offer');
+        if (badge) badge.remove();
+        const old = card.querySelector('.price-old');
+        if (old) old.remove();
+      });
+      updateFloatingWa();
+    }
+
     function renderProducts() {
       const grid = document.getElementById('productsGrid');
       if (!grid) return;
@@ -1587,7 +1656,7 @@
             <img id="img-${p.id}" src="${(p.images && p.images[0]) || p.image}" alt="${p.title}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${idx === 0 ? 'high' : 'auto'}" />
             ${p.video ? `<video id="vid-${p.id}" src="${p.video}" controls playsinline preload="metadata" loop style="display:none;"></video>` : ''}
             <span class="product-badge">${p.category}</span>
-            ${p.oldPrice ? `<span class="product-badge offer">خصم ${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ''}
+            ${p.oldPrice && offerLive(p) ? `<span class="product-badge offer">خصم ${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ''}
             ${p.images && p.images.length > 1 ? `
               <div class="media-switch-group" role="group" aria-label="اختيار الصورة">
                 ${p.images.map((src, i) => `<button type="button" id="pick-${p.id}-${i}" class="media-tab-btn${i === 0 ? ' active' : ''}" aria-label="الصورة ${i + 1}" aria-pressed="${i === 0}" onclick="showProductImage(${p.id}, ${i})">${i + 1}</button>`).join('')}
@@ -1611,7 +1680,8 @@
             <div class="product-footer">
               <div class="product-price-box">
                 ${p.stockNote ? `<span class="stock-note">${p.stockNote}</span>` : ''}
-                <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
+                <div class="product-price">${p.price} <small>ج.م</small>${p.oldPrice && offerLive(p) ? ` <s class="price-old">${p.oldPrice} ج.م</s>` : ''}</div>
+                ${p.offerEndsAt && offerLive(p) ? `<span class="offer-countdown" data-offer-end="${p.offerEndsAt}">ينتهي الخصم بعد <span class="offer-countdown-value">${formatOfferRemaining(Date.parse(p.offerEndsAt) - Date.now())}</span></span>` : ''}
               </div>
               <button type="button" class="btn-order" onclick="openOrderModal(${p.id})">اطلب الآن</button>
             </div>
@@ -2008,6 +2078,11 @@
     const savedTheme = localStorage.getItem('solis_luna_theme') || 'dark';
     setTheme(savedTheme);
     renderProducts();
+    updateOfferCountdowns();
+    setInterval(updateOfferCountdowns, 15000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updateOfferCountdowns();
+    });
     window.addEventListener('scroll', updateFloatingWa, { passive: true });
     window.addEventListener('resize', updateFloatingWa);
     updateFloatingWa();
